@@ -6,7 +6,7 @@ user-invocable: true
  
 # KAOS PRD Create
  
-Create a new Product Requirements Document for the KAOS platform. This skill produces two artefacts: a structured markdown PRD file at `knowledge/prds/[number]-[name].md` and a GitHub issue that serves as the permanent tracker for the PRD lifecycle. Apply the `PRD` label to the issue.
+Create a new Product Requirements Document for the KAOS platform. This skill produces two artefacts: a structured markdown PRD file at `knowledge/prds/[number]-[name].md` and a GitHub issue that serves as the permanent tracker for the PRD lifecycle. Apply the `PRD` label to the issue, plus the category labels.
  
 ## When to Use
  
@@ -26,6 +26,7 @@ Ask the user to describe the feature or change. You need enough to write the bus
 - Who is affected (client, team, platform)?
 - What business gate or delivery date is this tied to?
 - Which part of the KAOS hierarchy is involved (KubeOrg / KubePool / KubeProject / KubeApp / operator / OSR / NOUS)?
+- Category: `domains` (where the features land, primary first), `driver` (the stated reason; ask when none is stated) and `kind`. Values and meanings are in `kaos-prd-format` section 1.1; never invent one.
  
 If the user mentions CRD fields, spec changes, or composition modifications — call `kaos:schema` for the relevant resource type before writing any requirements. The schema is the ground truth for what fields exist, their types, validation rules, and immutability constraints. Do not write requirements that contradict the schema.
  
@@ -89,8 +90,11 @@ acceptance criterion or business sign-off condition.]
 gh issue create \
   --title "PRD: [Feature Name]" \
   --body "[body from template above]" \
-  --label "PRD"
+  --label "PRD" \
+  --label "domain/[primary-domain]" --label "driver/[driver]" --label "kind/[kind]"
 ```
+
+Add one `domain/<value>` label per domain. If a label does not exist, create it first with `gh label create "domain/[value]"` (same for `driver/` and `kind/`; create only labels with these three prefixes, only for values listed in `kaos-prd-format`).
  
 **If the PRD label does not exist, create it first:**
 ```bash
@@ -124,6 +128,9 @@ difficulty: advanced
 topics:
   - [topic-1]
   - [topic-2]
+domains: [[primary-domain], [other-domain]]
+driver: [driver]
+kind: [kind]
 phase: "[Phase N — Phase Name]"
 business_gate: "[Gate name — Date]"
 owner: "[Name]"
@@ -206,7 +213,7 @@ EOF
 gh issue view [issue-id] --json labels
 ```
  
-The `PRD` label must be present. If missing, apply it:
+The `PRD` label and the `domain/`, `driver/` and `kind/` labels matching the front matter must be present. If missing, apply them:
 ```bash
 gh issue edit [issue-id] --add-label "PRD"
 ```
@@ -247,7 +254,7 @@ PRD changes reach `prod` only through a pull request: never push to `prod` or `m
 **File**: knowledge/prds/[issue-id]-[name].md
 **GitHub Issue**: #[issue-id]
 **Pull request**: [PR link] (to `prod`, awaiting someone else's approval)
-**Label**: PRD applied
+**Labels**: PRD and category labels applied
  
 **Features defined**: [N]
 **Constraints**: [N]

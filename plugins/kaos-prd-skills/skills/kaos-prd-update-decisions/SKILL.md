@@ -181,6 +181,8 @@ last_updated: [today's date]
 prd_version: [increment patch version, e.g. 0.1.0 → 0.1.1]
 ```
 
+Leave `domains`, `driver` and `kind` intact. If a decision changes one of them (values from `kaos-prd-format` section 1.1), edit it here and update the issue's `domain/`, `driver/` and `kind/` labels to match.
+
 Increment the version on every decision update so the extraction pipeline knows the document changed.
 
 ---

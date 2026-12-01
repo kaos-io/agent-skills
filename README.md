@@ -47,7 +47,7 @@ See [manifest.schema.json](manifest.schema.json) for the full schema.
 | [`kaos-prd-complete`](plugins/kaos-prd-skills/skills/kaos-prd-complete/) | `/kaos-prd-complete [id]` | Completion summary, final status |
 | [`kaos-prd-sprint`](plugins/kaos-prd-skills/skills/kaos-prd-sprint/) | `/kaos-prd-sprint [id]` | Pick, plan, delegate, verify, update progress |
 | [`kaos-pr-summary`](plugins/kaos-prd-skills/skills/kaos-pr-summary/) | `/kaos-pr-summary` | PR summary with PRD alignment |
-| [`kaos-prd-format`](plugins/kaos-prd-skills/skills/kaos-prd-format/) | loaded by the other skills | The PRD format standard: tables, refs, status words, git flow, shape check |
+| [`kaos-prd-format`](plugins/kaos-prd-skills/skills/kaos-prd-format/) | loaded by the other skills | The PRD format standard: front matter, category fields, tables, refs, status words, git flow, shape check |
 
 ### PRD Lifecycle
 

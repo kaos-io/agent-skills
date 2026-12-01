@@ -327,5 +327,5 @@ Both states preserve knowledge. Neither deletes content.
 ## Notes
 
 - The `PRD` label on the GitHub issue must remain even after closure. It is how the issue stays recognised as a PRD tracker.
-- Do not remove the `PRD` label during closure — only the status changes.
+- Do not remove the `PRD` label during closure — only the status changes. Keep the `domain/`, `driver/` and `kind/` labels too, and leave `domains`, `driver` and `kind` in the front matter untouched.
 - If the PRD file is deleted, the knowledge base loses its rationale chunks permanently. Never delete it and never move it out of `knowledge/prds/`.

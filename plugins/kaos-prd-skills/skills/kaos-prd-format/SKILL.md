@@ -12,7 +12,56 @@ The single source for the shape of a KAOS PRD file. The delivery dashboard reads
 
 ## 1. Front matter
 
-At byte 0 of the file, valid YAML. Required keys: `title`, `document_id`, `prd_version`, `status`, `phase`, `owner`, `github_issue` (integer, the open tracking issue), `last_updated` (`YYYY-MM-DD`). Other keys are allowed. `prd_check: skip` is only for companion notes that are not PRDs.
+At byte 0 of the file, valid YAML. Required keys: `title`, `document_id`, `prd_version`, `status`, `phase`, `owner`, `github_issue` (integer, the open tracking issue), `last_updated` (`YYYY-MM-DD`), and the three category fields `domains`, `driver`, `kind` (section 1.1). Other keys are allowed (`topics` stays as free tags). `prd_check: skip` is only for companion notes that are not PRDs.
+
+### 1.1 Category fields
+
+Three required fields classify the PRD. Pick from the lists below, never invent a value: a new value is an owner decision and a change to this skill.
+
+`domains` is a YAML list of one or more values, the first is the primary. `driver` and `kind` are exactly one value each.
+
+| `domains` value | Meaning |
+|---|---|
+| ml-pipelines | ML pipelines, training and model serving |
+| hpc | HPC and batch compute, the HPC controller |
+| console | the KAOS console and its backend |
+| ai-agent | AI agents and agent tooling |
+| app-platform | KubeApps, app connections, secrets, the kubecore package |
+| delivery-ci | CI, the release train, registries |
+| security | security controls, scanning, policy |
+| identity-access | identity, SSO, roles, access grants |
+| observability | logs, metrics, traces, alerts |
+| cost | cost visibility and spend control |
+| cloud-infrastructure | providers, clusters, pool data services |
+| networking | ingress, mesh, DNS, network policy |
+| edge | the edge operator |
+
+| `driver` value | Meaning |
+|---|---|
+| client-commitment | promised to a named client |
+| security-compliance | audit or review readiness |
+| cost-reduction | spends less |
+| reliability | fewer failures, safer releases |
+| product-capability | new things users can do |
+| internal-efficiency | our own speed |
+
+| `kind` value | Meaning |
+|---|---|
+| feature | builds something new |
+| hardening | makes something that exists safer or sturdier |
+| migration | moves existing things from one shape or place to another |
+| investigation | finds out facts or tests an option before building |
+| tracker | follows work that is done in other PRDs or repos |
+
+How to choose. `domains`: where the features land; list several only when the features really span them, primary first. `driver`: only from a reason the owner stated or the PRD states; when none is stated, ask. `kind`: per the table.
+
+```yaml
+domains: [delivery-ci, security]
+driver: reliability
+kind: hardening
+```
+
+GitHub labels mirror the fields on the tracking issue, in addition to `PRD`: one `domain/<value>` per domain, `driver/<value>`, `kind/<value>`. When the fields change in the file, update the issue labels in the same step.
 
 Set `status: active` before the first criterion is marked done. Finished PRDs keep `status: implemented` or `status: closed`.
 
@@ -74,11 +123,11 @@ Run before every commit that changes a PRD file:
 kaos-ops prd-check --strict <changed PRD files>
 ```
 
-It prints `path:line: ERROR <rule-id> <message>` and exits 1 on errors; warnings do not fail. Fix every ERROR in the files you touched by correcting the shape, never by weakening the content, and never baseline new errors. A `pending: failed <date> …` record keeps its date and raises no warning. Every WARN in the files you touched gets fixed.
+It prints `path:line: ERROR <rule-id> <message>` and exits 1 on errors; warnings do not fail. Fix every ERROR in the files you touched by correcting the shape, never by weakening the content, and never baseline new errors. A `pending: failed <date> …` record keeps its date and raises no warning. It also reports `category-invalid` (error: a value outside the lists in section 1.1) and `category-missing` (warning for now, error later: a category field is absent). Every WARN in the files you touched gets fixed.
 
 When `kaos-ops` is not on PATH, walk this checklist by hand and write `prd-check: not run` in the PR body:
 
-1. Front matter is first, with all eight keys, `github_issue` an integer.
+1. Front matter is first, with all eight keys plus `domains`, `driver`, `kind` (values from section 1.1), `github_issue` an integer.
 2. Feature refs `F-NN`, the `ACs` column present, every AC listed under exactly one feature.
 3. Item refs `AC-NN`, `T-NN`, `OQ-NN`, padded, plain text; no `Q-N`.
 4. Every item table has a `Status` column and no blank line inside it.
@@ -98,6 +147,9 @@ phase: "Phase 1 — Build"
 owner: "A. Owner"
 github_issue: 1234
 last_updated: 2026-12-01
+domains: [console]
+driver: product-capability
+kind: feature
 ---
 
 ## 7. Feature Requirements
