@@ -44,7 +44,10 @@ See [manifest.schema.json](manifest.schema.json) for the full schema.
 | [`kaos-prd-next`](plugins/kaos-prd-skills/skills/kaos-prd-next/) | `/kaos-prd-next [id]` | Priority analysis, dependency mapping |
 | [`kaos-prd-update-progress`](plugins/kaos-prd-skills/skills/kaos-prd-update-progress/) | `/kaos-prd-update-progress [id]` | Acceptance criteria verification |
 | [`kaos-prd-update-decisions`](plugins/kaos-prd-skills/skills/kaos-prd-update-decisions/) | `/kaos-prd-update-decisions [id]` | Architectural decisions, design changes |
-| [`kaos-prd-complete`](plugins/kaos-prd-skills/skills/kaos-prd-complete/) | `/kaos-prd-complete [id]` | Completion summary, archival |
+| [`kaos-prd-complete`](plugins/kaos-prd-skills/skills/kaos-prd-complete/) | `/kaos-prd-complete [id]` | Completion summary, final status |
+| [`kaos-prd-sprint`](plugins/kaos-prd-skills/skills/kaos-prd-sprint/) | `/kaos-prd-sprint [id]` | Pick, plan, delegate, verify, update progress |
+| [`kaos-pr-summary`](plugins/kaos-prd-skills/skills/kaos-pr-summary/) | `/kaos-pr-summary` | PR summary with PRD alignment |
+| [`kaos-prd-format`](plugins/kaos-prd-skills/skills/kaos-prd-format/) | loaded by the other skills | The PRD format standard: tables, refs, status words, git flow, shape check |
 
 ### PRD Lifecycle
 
@@ -68,9 +71,11 @@ Idea / Design Session
         ↓
 [Repeat until all critical ACs pass]
         ↓
-/kaos-prd-complete        → Archives to knowledge/prds/done/
-                            Knowledge preserved permanently
+/kaos-prd-complete        → Sets the final status, closes the issue
+                            File stays in knowledge/prds/
 ```
+
+Every PRD change lands through a pull request to `prod` and is shape-checked first with `kaos-ops prd-check --strict` (when installed). The format is defined once, in the [`kaos-prd-format`](plugins/kaos-prd-skills/skills/kaos-prd-format/) skill.
 
 ---
 

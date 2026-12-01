@@ -2,7 +2,7 @@
   "$schema": "../../../../manifest.schema.json",
   "name": "kaos-prd-next",
   "type": "skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entry": "SKILL.md",
   "description": "Identify the single highest-priority task to work on next for an active PRD.",
   "produces": {

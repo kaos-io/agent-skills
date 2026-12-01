@@ -2,7 +2,7 @@
   "$schema": "../../../../manifest.schema.json",
   "name": "kaos-prd-start",
   "type": "skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entry": "SKILL.md",
   "description": "Validate PRD readiness, check platform state, and create the implementation branch.",
   "produces": {

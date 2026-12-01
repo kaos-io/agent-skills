@@ -2,13 +2,13 @@
   "$schema": "../../../../manifest.schema.json",
   "name": "kaos-prd-complete",
   "type": "skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entry": "SKILL.md",
-  "description": "Finalise an implemented PRD or close one that is no longer needed, and archive it.",
+  "description": "Finalise an implemented PRD or close one that is no longer needed, and keep the file in place with its final status.",
   "produces": {
     "chunk_types": ["acceptance-criterion"],
     "label": "PRD",
-    "output_path": "knowledge/prds/done/"
+    "output_path": "knowledge/prds/"
   },
   "consumes": {
     "chunk_types": ["acceptance-criterion", "feature-requirement", "threat"],
@@ -17,7 +17,7 @@
   "dependencies": {
     "skills": ["kaos-prd-update-progress@^1.0.0"]
   },
-  "tags": ["prd", "product", "completion", "archive", "kaos"],
+  "tags": ["prd", "product", "completion", "status", "kaos"],
   "author": "kaos-io",
   "license": "Apache-2.0"
 }

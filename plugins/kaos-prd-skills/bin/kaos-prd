@@ -34,7 +34,10 @@ RULES = (
     f"Loop: {LOOP}; record each step with `kaos-prd at <AC-NN> <{STEPS.replace(', ', '|')}> [note]`. "
     "Agent briefs name the PRD and the AC or feature (AC-NN / F-NN); a hook refuses other work agents, and work "
     "outside any PRD starts the brief with `no-prd: <reason>`. Agents report per AC with evidence; only the "
-    "orchestrator writes the PRD. The PRD file is the handoff: state lives there, not in the conversation.")
+    "orchestrator writes the PRD. The PRD file is the handoff: state lives there, not in the conversation. "
+    "PRD files follow skill kaos-prd-format (ACs column on feature tables, OQ-NN questions, status word first then one "
+    "date); run `kaos-ops prd-check --strict <file>` before committing; PRD commits are `docs(prd-N): ... (F-NN, AC-NN)` "
+    "and land through a pull request to `prod`, never a direct push, never `[skip ci]`.")
 
 
 def now():

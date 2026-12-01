@@ -2,7 +2,7 @@
   "$schema": "../../../../manifest.schema.json",
   "name": "kaos-pr-summary",
   "type": "skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entry": "SKILL.md",
   "description": "Generate a structured PR summary for KAOS platform changes with PRD alignment and knowledge capture.",
   "produces": {
