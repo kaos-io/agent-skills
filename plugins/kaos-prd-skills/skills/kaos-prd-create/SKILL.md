@@ -128,7 +128,7 @@ difficulty: advanced
 topics:
   - [topic-1]
   - [topic-2]
-domains: [[primary-domain], [other-domain]]
+domains: [primary-domain, other-domain]
 driver: [driver]
 kind: [kind]
 phase: "[Phase N — Phase Name]"
@@ -216,7 +216,10 @@ gh issue view [issue-id] --json labels
 The `PRD` label and the `domain/`, `driver/` and `kind/` labels matching the front matter must be present. If missing, apply them:
 ```bash
 gh issue edit [issue-id] --add-label "PRD"
+gh issue edit [issue-id] --add-label "domain/[value]" --add-label "driver/[value]" --add-label "kind/[value]"
 ```
+
+One `domain/` flag per domain.
  
 Apply the `PRD` label; the issue is not recognised as a PRD tracker without it.
  

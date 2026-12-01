@@ -28,11 +28,11 @@ Three required fields classify the PRD. Pick from the lists below, never invent 
 | ai-agent | AI agents and agent tooling |
 | app-platform | KubeApps, app connections, secrets, the kubecore package |
 | delivery-ci | CI, the release train, registries |
-| security | security controls, scanning, policy |
+| security | security controls, scanning, policy (not identity or access) |
 | identity-access | identity, SSO, roles, access grants |
 | observability | logs, metrics, traces, alerts |
 | cost | cost visibility and spend control |
-| cloud-infrastructure | providers, clusters, pool data services |
+| cloud-infrastructure | providers, clusters, pool data services (not network routing) |
 | networking | ingress, mesh, DNS, network policy |
 | edge | the edge operator |
 
@@ -61,7 +61,7 @@ driver: reliability
 kind: hardening
 ```
 
-GitHub labels mirror the fields on the tracking issue, in addition to `PRD`: one `domain/<value>` per domain, `driver/<value>`, `kind/<value>`. When the fields change in the file, update the issue labels in the same step.
+GitHub labels mirror the fields on the tracking issue, in addition to `PRD`: one `domain/<value>` per domain, `driver/<value>`, `kind/<value>`. When the fields change in the file, in the same step add the new labels and remove the `domain/`, `driver/` or `kind/` labels that no longer match.
 
 Set `status: active` before the first criterion is marked done. Finished PRDs keep `status: implemented` or `status: closed`.
 
