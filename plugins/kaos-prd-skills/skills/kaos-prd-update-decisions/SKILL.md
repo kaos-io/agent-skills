@@ -6,7 +6,7 @@ user-invocable: true
 
 # KAOS PRD Update Decisions
 
-Capture design decisions, architectural changes, and strategic choices made during conversations or implementation work and reflect them in the PRD. Table shapes, refs, status words and dates follow skill `kaos-prd-format`; load it first (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). It overrides any example below. This skill ensures the PRD remains the source of truth as decisions evolve — it does not let decisions live only in conversation history.
+Capture design decisions, architectural changes, and strategic choices made during conversations or implementation work and reflect them in the PRD. Table shapes, refs, status words and dates follow skill `kaos-prd-skills:kaos-prd-format`; load it first (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). If it cannot be read, stop and tell the user to install it; do not write PRD tables from memory. It overrides any example below. This skill ensures the PRD remains the source of truth as decisions evolve — it does not let decisions live only in conversation history.
 
 **Every significant decision made during implementation must be recorded here before the PRD is considered accurate.**
 
@@ -187,7 +187,7 @@ Increment the version on every decision update so the extraction pipeline knows 
 
 ### Step 7: Shape Check, Commit and Pull Request
 
-**Shape check.** Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports in this file (never by weakening content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-format` and say `prd-check: not run` in the PR body.
+**Shape check.** Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports in this file (never by weakening content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-skills:kaos-prd-format` and say `prd-check: not run` in the PR body.
 
 ```bash
 git checkout -b prd-[issue-id]/decisions-[kebab-case-summary] origin/prod

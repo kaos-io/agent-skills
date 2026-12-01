@@ -15,7 +15,7 @@
     "tools": ["kaos:list", "kaos:get"]
   },
   "dependencies": {
-    "skills": ["kaos-prd-update-progress@^1.0.0"]
+    "skills": ["kaos-prd-update-progress@^1.0.0", "kaos-prd-format@^1.0.0"]
   },
   "tags": ["prd", "product", "completion", "status", "kaos"],
   "author": "kaos-io",

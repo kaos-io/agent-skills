@@ -26,7 +26,7 @@ Begin active implementation work on a specific PRD. This skill validates that th
 If `[issue-id]` is provided, read `knowledge/prds/[issue-id]-*.md` directly.
  
 If not provided, detect from context in this order:
-1. Current git branch — look for `feature/prd-[N]-*` pattern
+1. Current git branch — look for `prd-[N]/*` or `feature/prd-[N]-*`
 2. Recently modified files — look for `knowledge/prds/*.md`
 3. Ask the user
  
@@ -34,7 +34,7 @@ If not provided, detect from context in this order:
  
 ### Step 2: Readiness Validation
  
-Read the PRD and evaluate against these gates. Table shapes, refs and status words follow skill `kaos-prd-format` (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). **All Critical gates must pass before proceeding.**
+Read the PRD and evaluate against these gates. Table shapes, refs and status words follow skill `kaos-prd-skills:kaos-prd-format` (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). If it cannot be read, stop and tell the user to install it; do not write PRD tables from memory. **All Critical gates must pass before proceeding.**
  
 #### Critical Gates (blocking)
  
@@ -118,7 +118,7 @@ status: active
 last_updated: [today's date]
 ```
  
-Shape check, then commit this change. Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports in this file (never by weakening content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-format` and say `prd-check: not run` in the PR body.
+Shape check, then commit this change. Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports in this file (never by weakening content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-skills:kaos-prd-format` and say `prd-check: not run` in the PR body.
  
 ```bash
 git checkout -b prd-[issue-id]/activate origin/prod

@@ -1,7 +1,7 @@
 {
   "name": "kaos-agent-skills",
   "description": "Official agentic artifact registry for the KAOS platform.",
-  "generated_at": "2026-12-01T18:35:24Z",
+  "generated_at": "2026-12-01T18:39:33Z",
   "artifacts": [
     {
       "name": "kaos-composition-debug",
@@ -179,7 +179,11 @@
           "kaos:validate"
         ]
       },
-      "dependencies": {}
+      "dependencies": {
+        "skills": [
+          "kaos-prd-format@^1.0.0"
+        ]
+      }
     },
     {
       "name": "kaos-prd-complete",
@@ -215,7 +219,8 @@
       },
       "dependencies": {
         "skills": [
-          "kaos-prd-update-progress@^1.0.0"
+          "kaos-prd-update-progress@^1.0.0",
+          "kaos-prd-format@^1.0.0"
         ]
       }
     },
@@ -253,7 +258,11 @@
           "kaos:knowledge"
         ]
       },
-      "dependencies": {}
+      "dependencies": {
+        "skills": [
+          "kaos-prd-format@^1.0.0"
+        ]
+      }
     },
     {
       "name": "kaos-prd-format",
@@ -312,7 +321,8 @@
       },
       "dependencies": {
         "skills": [
-          "kaos-prd-start@^1.0.0"
+          "kaos-prd-start@^1.0.0",
+          "kaos-prd-format@^1.0.0"
         ]
       }
     },
@@ -354,7 +364,8 @@
         "skills": [
           "kaos-prd-start@^1.0.0",
           "kaos-prd-next@^1.0.0",
-          "kaos-prd-update-progress@^1.0.0"
+          "kaos-prd-update-progress@^1.0.0",
+          "kaos-prd-format@^1.0.0"
         ]
       }
     },
@@ -390,7 +401,8 @@
       },
       "dependencies": {
         "skills": [
-          "kaos-prd-create@^1.0.0"
+          "kaos-prd-create@^1.0.0",
+          "kaos-prd-format@^1.0.0"
         ]
       }
     },
@@ -431,7 +443,8 @@
       },
       "dependencies": {
         "skills": [
-          "kaos-prd-next@^1.0.0"
+          "kaos-prd-next@^1.0.0",
+          "kaos-prd-format@^1.0.0"
         ]
       }
     },
@@ -472,7 +485,8 @@
       },
       "dependencies": {
         "skills": [
-          "kaos-prd-next@^1.0.0"
+          "kaos-prd-next@^1.0.0",
+          "kaos-prd-format@^1.0.0"
         ]
       }
     }

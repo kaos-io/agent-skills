@@ -26,12 +26,12 @@ Identify the single highest-priority task to work on next for an active PRD. Thi
 If `[issue-id]` is provided — use it directly.
  
 If not — detect from context:
-1. Current branch: `feature/prd-[N]-*` → use PRD N
+1. Current branch: `prd-[N]/*` or `feature/prd-[N]-*` → use PRD N
 2. Recent conversation: explicit PRD reference → use that
 3. Modified `knowledge/prds/*.md` file → use that PRD
 4. Ask the user
  
-Read the full PRD file (table shapes, refs and status words follow skill `kaos-prd-format`; in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). Build an internal model of:
+Read the full PRD file (table shapes, refs and status words follow skill `kaos-prd-skills:kaos-prd-format`; in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). If it cannot be read, stop and tell the user to install it; do not write PRD tables from memory. Build an internal model of:
 - Which features (`F-NN`) have all their ACs passing
 - Which ACs are pending, and of those which are failed (Status cell starts `pending: failed`) or blocked (`pending: blocked`)
 - Which threats are `open` with Severity `Critical`

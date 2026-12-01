@@ -6,7 +6,7 @@ user-invocable: true
 
 # KAOS PRD Update Progress
 
-Update the PRD to reflect completed implementation work. Table shapes, refs, status words and dates follow skill `kaos-prd-format`; load it first (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). It overrides any example below. This skill analyses what was done, verifies acceptance criteria against real platform state where the MCP can help, proposes status updates for ACs, threats, and open questions, and commits the progress checkpoint.
+Update the PRD to reflect completed implementation work. Table shapes, refs, status words and dates follow skill `kaos-prd-skills:kaos-prd-format`; load it first (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). If it cannot be read, stop and tell the user to install it; do not write PRD tables from memory. It overrides any example below. This skill analyses what was done, verifies acceptance criteria against real platform state where the MCP can help, proposes status updates for ACs, threats, and open questions, and commits the progress checkpoint.
 
 **Verification-first — only mark things passed when there is evidence, not assumption.**
 
@@ -25,7 +25,7 @@ Update the PRD to reflect completed implementation work. Table shapes, refs, sta
 
 Detect the active PRD from context:
 1. Conversation context — recent implementation discussion
-2. Current branch: `feature/prd-[N]-*`
+2. Current branch: `prd-[N]/*` or `feature/prd-[N]-*`
 3. Recently modified `knowledge/prds/*.md`
 4. Ask the user
 
@@ -200,7 +200,7 @@ If an AC row is added or renumbered, add it to its feature's `ACs` cell in the s
 
 ### Step 7: Shape Check, Commit and Pull Request
 
-**Shape check.** Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports in this file (never by weakening content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-format` and say `prd-check: not run` in the PR body.
+**Shape check.** Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports in this file (never by weakening content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-skills:kaos-prd-format` and say `prd-check: not run` in the PR body.
 
 Commit the PRD file alone. Implementation files go in their own commits and PR, titled with the PRD number and the refs they serve (`feat(<area>): <what> (PRD [issue-id] AC-NN)`).
 

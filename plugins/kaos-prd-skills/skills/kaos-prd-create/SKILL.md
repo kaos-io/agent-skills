@@ -1,12 +1,12 @@
 ---
 name: kaos-prd-create
-description: Create a new KAOS PRD file with RAG-optimised structure, open a GitHub issue with business summary, and apply the correct labels to trigger the extraction pipeline.
+description: Create a new KAOS PRD file with RAG-optimised structure, open a GitHub issue with business summary, and apply the `PRD` label.
 user-invocable: true
 ---
  
 # KAOS PRD Create
  
-Create a new Product Requirements Document for the KAOS platform. This skill produces two artefacts: a structured markdown PRD file at `knowledge/prds/[number]-[name].md` and a GitHub issue that serves as the permanent tracker for the PRD lifecycle. The GitHub issue label triggers the Argo Workflow extraction pipeline automatically — correct labelling is mandatory, not optional.
+Create a new Product Requirements Document for the KAOS platform. This skill produces two artefacts: a structured markdown PRD file at `knowledge/prds/[number]-[name].md` and a GitHub issue that serves as the permanent tracker for the PRD lifecycle. Apply the `PRD` label to the issue.
  
 ## When to Use
  
@@ -95,7 +95,7 @@ gh issue create \
 **If the PRD label does not exist, create it first:**
 ```bash
 gh label create "PRD" \
-  --description "Product Requirements Document — triggers RAG extraction pipeline" \
+  --description "Product Requirements Document" \
   --color "0052CC"
 ```
  
@@ -109,7 +109,7 @@ Create the file at `knowledge/prds/[issue-id]-[kebab-case-name].md`.
  
 The file must include valid YAML front matter — the extraction pipeline reads this to classify chunks. Use the schema defined in the KAOS RAG documentation guidelines.
 
-**Before writing the file, load skill `kaos-prd-format`** (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill) and follow it. It is the single source for table headers, refs, status words, dates and git flow, and it overrides any example below.
+**Before writing the file, load skill `kaos-prd-skills:kaos-prd-format`** (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill) and follow it. It is the single source for table headers, refs, status words, dates and git flow, and it overrides any example below. If it cannot be read, stop and tell the user to install it; do not write PRD tables from memory.
  
 **Required front matter:**
  
@@ -179,7 +179,7 @@ extracted_chunks:
 - Code blocks: <30 lines. Mermaid diagrams are exempt.
 - Tables: <10 rows; split a longer table under `###` sub-headings that each repeat the header row. Never convert table rows to prose
  
-**Status field initial values** (plain word, no date, no emoji — see `kaos-prd-format`):
+**Status field initial values** (plain word, no date, no emoji — see `kaos-prd-skills:kaos-prd-format`):
 - All Acceptance Criteria: `pending`
 - All Threats: `open`
 - All Open Questions: `open`
@@ -211,13 +211,13 @@ The `PRD` label must be present. If missing, apply it:
 gh issue edit [issue-id] --add-label "PRD"
 ```
  
-The label is what triggers the Argo Workflow extraction pipeline. Without it, the RAG knowledge base will not be updated.
+Apply the `PRD` label; the issue is not recognised as a PRD tracker without it.
  
 ---
  
 ### Step 5: Shape Check, Commit and Pull Request
 
-**Shape check.** Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports (never by weakening the content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-format` and write `prd-check: not run` in the PR body.
+**Shape check.** Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports (never by weakening the content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-skills:kaos-prd-format` and write `prd-check: not run` in the PR body.
 
 ```bash
 git checkout -b prd-[issue-id]/create-[kebab-case-name] origin/prod
@@ -227,7 +227,7 @@ git commit -m "docs(prd-[issue-id]): create PRD - [feature-name] (F-01 to F-NN)
 
 - Created PRD: [one-line description]
 - Defined [N] features, [N] constraints, [N] acceptance criteria
-- GitHub issue #[issue-id] labelled PRD — extraction pipeline triggered
+- GitHub issue #[issue-id] labelled PRD
 
 Refs #[issue-id]"
 
@@ -247,7 +247,7 @@ PRD changes reach `prod` only through a pull request: never push to `prod` or `m
 **File**: knowledge/prds/[issue-id]-[name].md
 **GitHub Issue**: #[issue-id]
 **Pull request**: [PR link] (to `prod`, awaiting someone else's approval)
-**Label**: PRD ✅ (extraction pipeline will trigger on next sync)
+**Label**: PRD applied
  
 **Features defined**: [N]
 **Constraints**: [N]

@@ -22,7 +22,9 @@
     "chunk_types": [],
     "tools": ["kaos:schema", "kaos:knowledge"]
   },
-  "dependencies": {},
+  "dependencies": {
+    "skills": ["kaos-prd-format@^1.0.0"]
+  },
   "tags": ["prd", "product", "requirements", "kaos", "knowledge-capture"],
   "author": "kaos-io",
   "license": "Apache-2.0"

@@ -15,7 +15,7 @@
     "tools": ["kaos:schema", "kaos:knowledge"]
   },
   "dependencies": {
-    "skills": ["kaos-prd-next@^1.0.0"]
+    "skills": ["kaos-prd-next@^1.0.0", "kaos-prd-format@^1.0.0"]
   },
   "tags": ["prd", "product", "decisions", "architecture", "kaos", "knowledge-capture"],
   "author": "kaos-io",

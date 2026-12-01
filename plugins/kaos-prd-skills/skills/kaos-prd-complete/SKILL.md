@@ -6,7 +6,7 @@ user-invocable: true
 
 # KAOS PRD Complete
 
-Finalise the lifecycle of a PRD. Table shapes, refs, status words and dates follow skill `kaos-prd-format`; load it first (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). It overrides any example below. This skill handles two distinct scenarios with a shared workflow: a PRD that has been fully implemented (all critical ACs passing), and a PRD that is being closed without full implementation (superseded, out of scope, already implemented elsewhere, or deferred indefinitely).
+Finalise the lifecycle of a PRD. Table shapes, refs, status words and dates follow skill `kaos-prd-skills:kaos-prd-format`; load it first (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). If it cannot be read, stop and tell the user to install it; do not write PRD tables from memory. It overrides any example below. This skill handles two distinct scenarios with a shared workflow: a PRD that has been fully implemented (all critical ACs passing), and a PRD that is being closed without full implementation (superseded, out of scope, already implemented elsewhere, or deferred indefinitely).
 
 The distinction matters because the knowledge base must accurately represent why a PRD stopped — "implemented" and "closed without implementation" are different states that the extraction pipeline treats differently.
 
@@ -22,7 +22,7 @@ The distinction matters because the knowledge base must accurately represent why
 
 If the mode is not specified, the skill determines it automatically:
 
-- If all `AC-NN` rows with critical features have `status: passed` → **implemented mode**
+- If all `AC-NN` rows with critical features have a Status cell starting `passed` → **implemented mode**
 - If any critical AC is still pending (including `pending: failed …` and `pending: blocked …`) → **ask the user to confirm** whether they intend to close without full implementation
 
 ```markdown
@@ -39,7 +39,31 @@ Are you closing this PRD as:
 
 ---
 
-**Order of work.** Update the PRD file (Step 2), then the shared final step (shape check, commit, pull request to `prod`). The issue steps (body edit and close) run once that PR is merged; `Closes #[issue-id]` in the PR body closes the issue on merge, and Step 5 is the explicit fallback and the summary comment.
+**Order of work.** Update the PRD file (Step 2), run the shared PR step below, and STOP until the owner has merged the PR. Only after the merge do the issue steps run (completion comment and issue close). The PR body uses `Refs #[issue-id]`, never `Closes`, so this skill's own step posts the summary and closes the issue.
+
+---
+
+## Shared Step: Shape Check, Commit and Pull Request (before any issue step)
+
+**Shape check.** Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports in this file (never by weakening content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-skills:kaos-prd-format` and say `prd-check: not run` in the PR body.
+
+```bash
+git checkout -b prd-[issue-id]/[implemented|close] origin/prod
+git add knowledge/prds/[issue-id]-[name].md
+git status  # verify only the PRD file changed
+
+git commit -m "docs(prd-[issue-id]): [implemented|close] PRD - [feature-name]
+
+- Status: [active|implemented] → [implemented|closed]
+- [One line summary of outcome]
+
+Refs #[issue-id]"
+
+git push -u origin prd-[issue-id]/[implemented|close]
+gh pr create --base prod --title "docs(prd-[issue-id]): [implemented|close] PRD - [feature-name]" --body "Refs #[issue-id]"
+```
+
+The change reaches `prod` only through this pull request: never push to `prod` or `main`, no `[skip ci]`. The author does not approve their own PR. The file is not moved. **Then STOP.** Do not edit or close the GitHub issue until the owner has merged this PR; tell the user the PR link and wait.
 
 ---
 
@@ -72,7 +96,7 @@ Threats:
 - [N] mitigated, [N] closed, [N] still open (expected ongoing)
 
 Open questions:
-- [N] resolved, [N] deferred
+- [N] answered or decided, [N] dropped (out of scope)
 
 Ready to mark as implemented.
 ```
@@ -91,9 +115,13 @@ Update any remaining pending ACs that the user has confirmed are satisfied: writ
 
 ### Step 3: Keep the File in Place
 
-The PRD file stays at `knowledge/prds/[issue-id]-[name].md`. Never move it to a sub-directory: the delivery dashboard lists only that directory. Closing the tracking issue (Step 5) is what marks the PRD closed; the front-matter `status` is the finished value set in Step 2.
+The PRD file stays at `knowledge/prds/[issue-id]-[name].md`. Never move it to a sub-directory: the delivery dashboard lists only that directory. Closing the tracking issue (Step 6) is what marks the PRD closed; the front-matter `status` is the finished value set in Step 2.
 
-### Step 4: Update GitHub Issue Body
+### Step 4: Open the PR and Wait for the Merge
+
+Run the shared PR step above, then stop until the owner has merged it.
+
+### Step 5: Update GitHub Issue Body
 
 ```bash
 gh issue edit [issue-id] --body "$(cat <<'EOF'
@@ -129,7 +157,7 @@ EOF
 )"
 ```
 
-### Step 5: Close GitHub Issue
+### Step 6: Close GitHub Issue
 
 ```bash
 gh issue close [issue-id] --comment "$(cat <<'EOF'
@@ -210,9 +238,13 @@ Add a closure note at the top of the PRD body, immediately after front matter:
 
 ### Step 3: Keep the File in Place
 
-The PRD file stays at `knowledge/prds/[issue-id]-[name].md`. Never move it to a sub-directory: the delivery dashboard lists only that directory. Closing the tracking issue (Step 5) is what marks the PRD closed; the front-matter `status` is the finished value set in Step 2.
+The PRD file stays at `knowledge/prds/[issue-id]-[name].md`. Never move it to a sub-directory: the delivery dashboard lists only that directory. Closing the tracking issue (Step 6) is what marks the PRD closed; the front-matter `status` is the finished value set in Step 2.
 
-### Step 4: Update GitHub Issue Body
+### Step 4: Open the PR and Wait for the Merge
+
+Run the shared PR step above, then stop until the owner has merged it.
+
+### Step 5: Update GitHub Issue Body
 
 ```bash
 gh issue edit [issue-id] --body "$(cat <<'EOF'
@@ -241,7 +273,7 @@ EOF
 )"
 ```
 
-### Step 5: Close GitHub Issue
+### Step 6: Close GitHub Issue
 
 ```bash
 gh issue close [issue-id] --comment "$(cat <<'EOF'
@@ -266,28 +298,6 @@ EOF
 ```
 
 ---
-
-## Shared Final Step: Shape Check, Commit and Pull Request
-
-**Shape check.** Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports in this file (never by weakening content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-format` and say `prd-check: not run` in the PR body.
-
-```bash
-git checkout -b prd-[issue-id]/[implemented|close] origin/prod
-git add knowledge/prds/[issue-id]-[name].md
-git status  # verify only the PRD file changed
-
-git commit -m "docs(prd-[issue-id]): [implemented|close] PRD - [feature-name]
-
-- Status: [active|implemented] → [implemented|closed]
-- [One line summary of outcome]
-
-Refs #[issue-id]"
-
-git push -u origin prd-[issue-id]/[implemented|close]
-gh pr create --base prod --title "docs(prd-[issue-id]): [implemented|close] PRD - [feature-name]" --body "Closes #[issue-id]"
-```
-
-The change reaches `prod` only through this pull request: never push to `prod` or `main`, no `[skip ci]`. The author does not approve their own PR. The file is not moved.
 
 ---
 
@@ -316,6 +326,6 @@ Both states preserve knowledge. Neither deletes content.
 
 ## Notes
 
-- The `PRD` label on the GitHub issue must remain even after closure. The Argo Workflow extraction pipeline uses it to determine which issues to process. A closed issue with the `PRD` label will have its PRD file extracted into the knowledge base.
+- The `PRD` label on the GitHub issue must remain even after closure. It is how the issue stays recognised as a PRD tracker.
 - Do not remove the `PRD` label during closure — only the status changes.
 - If the PRD file is deleted, the knowledge base loses its rationale chunks permanently. Never delete it and never move it out of `knowledge/prds/`.

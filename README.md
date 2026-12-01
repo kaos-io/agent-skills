@@ -127,10 +127,10 @@ State is kept per session in `~/.claude/kaos-prd/sessions/`. Other repositories 
 git clone https://github.com/kaos-io/agent-skills.git
 
 # All PRD skills — global
-cp -r agent-skills/plugins/kaos-prd-skills/skills/kaos-prd-* ~/.claude/skills/
+cp -r agent-skills/plugins/kaos-prd-skills/skills/kaos-pr* ~/.claude/skills/
 
 # Project-scoped
-cp -r agent-skills/plugins/kaos-prd-skills/skills/kaos-prd-* .claude/skills/
+cp -r agent-skills/plugins/kaos-prd-skills/skills/kaos-pr* .claude/skills/
 ```
 
 ---

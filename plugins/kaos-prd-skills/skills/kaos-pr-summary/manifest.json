@@ -14,7 +14,9 @@
     "chunk_types": ["architectural-decision", "constraint", "acceptance-criterion"],
     "tools": ["kaos:schema", "kaos:list", "kaos:validate"]
   },
-  "dependencies": {},
+  "dependencies": {
+    "skills": ["kaos-prd-format@^1.0.0"]
+  },
   "tags": ["pull-request", "kaos", "documentation", "knowledge-capture"],
   "author": "kaos-io",
   "license": "Apache-2.0"

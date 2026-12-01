@@ -28,12 +28,12 @@ Follow the same detection logic as `kaos-prd-next`:
 If `[issue-id]` is provided — use it directly.
 
 If not — detect from context:
-1. Current branch: `feature/prd-[N]-*` → use PRD N
+1. Current branch: `prd-[N]/*` or `feature/prd-[N]-*` → use PRD N
 2. Recent conversation: explicit PRD reference → use that
 3. Modified `knowledge/prds/*.md` file → use that PRD
 4. Ask the user
 
-Read the full PRD file (table shapes, refs and status words follow skill `kaos-prd-format`; in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). Build an internal model of all features, ACs, threats, and open questions with their statuses.
+Read the full PRD file (table shapes, refs and status words follow skill `kaos-prd-skills:kaos-prd-format`; in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). If it cannot be read, stop and tell the user to install it; do not write PRD tables from memory. Build an internal model of all features, ACs, threats, and open questions with their statuses.
 
 ---
 
@@ -170,7 +170,7 @@ After the agent completes, verify the work:
 - Auto-update the PRD: write the AC-NN Status cell as `passed <today's date> — <evidence>`
 - Follow the same process as `/kaos-prd-update-progress`:
   - Update the AC status in the PRD file
-  - Shape check: `kaos-ops prd-check --strict <PRD file>` when `kaos-ops` is on PATH (fix every ERROR it reports, never by weakening content); otherwise walk the checklist in `kaos-prd-format` and say `prd-check: not run` in the PR body
+  - Shape check: `kaos-ops prd-check --strict <PRD file>` when `kaos-ops` is on PATH (fix every ERROR it reports, never by weakening content); otherwise walk the checklist in `kaos-prd-skills:kaos-prd-format` and say `prd-check: not run` in the PR body
   - Commit the PRD file alone as `docs(prd-[N]): AC-NN passed (F-NN, AC-NN)` and land it by pull request to `prod`
   - Output confirmation
 
