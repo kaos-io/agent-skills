@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../../manifest.schema.json",
+  "name": "kaos-prd-format",
+  "type": "skill",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "description": "The PRD format standard every kaos-prd skill follows: front matter, table shapes, refs, status words and dates, git flow, shape check.",
+  "produces": {
+    "chunk_types": [],
+    "label": "",
+    "output_path": ""
+  },
+  "consumes": {
+    "chunk_types": [],
+    "tools": []
+  },
+  "dependencies": {},
+  "tags": ["prd", "format", "standard", "kaos"],
+  "author": "kaos-io",
+  "license": "Apache-2.0"
+}
