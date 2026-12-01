@@ -74,7 +74,7 @@ Run before every commit that changes a PRD file:
 kaos-ops prd-check --strict <changed PRD files>
 ```
 
-It prints `path:line: ERROR <rule-id> <message>` and exits 1 on errors; warnings do not fail. Fix every ERROR in the files you touched by correcting the shape, never by weakening the content, and never baseline new errors. One WARN is expected: `pending-dated` on a `pending: failed <date> …` record. The date stays (the checker will be taught to exempt it). Every other WARN in the files you touched gets fixed.
+It prints `path:line: ERROR <rule-id> <message>` and exits 1 on errors; warnings do not fail. Fix every ERROR in the files you touched by correcting the shape, never by weakening the content, and never baseline new errors. A `pending: failed <date> …` record keeps its date and raises no warning. Every WARN in the files you touched gets fixed.
 
 When `kaos-ops` is not on PATH, walk this checklist by hand and write `prd-check: not run` in the PR body:
 
@@ -82,7 +82,7 @@ When `kaos-ops` is not on PATH, walk this checklist by hand and write `prd-check
 2. Feature refs `F-NN`, the `ACs` column present, every AC listed under exactly one feature.
 3. Item refs `AC-NN`, `T-NN`, `OQ-NN`, padded, plain text; no `Q-N`.
 4. Every item table has a `Status` column and no blank line inside it.
-5. Every status cell starts with a vocabulary word, carries at most one date, and pending carries none (except `pending: failed <date> …`, which raises the one expected `pending-dated` WARN).
+5. Every status cell starts with a vocabulary word, carries at most one date, and pending carries none (except `pending: failed <date> …`, which keeps its date and raises no warning).
 6. Severity is from the list.
 7. `status` is not `draft` once any criterion is done.
 
