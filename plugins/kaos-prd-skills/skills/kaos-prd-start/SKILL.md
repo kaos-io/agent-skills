@@ -26,7 +26,7 @@ Begin active implementation work on a specific PRD. This skill validates that th
 If `[issue-id]` is provided, read `knowledge/prds/[issue-id]-*.md` directly.
  
 If not provided, detect from context in this order:
-1. Current git branch — look for `feature/prd-[N]-*` pattern
+1. Current git branch — look for `prd-[N]/*` or `feature/prd-[N]-*`
 2. Recently modified files — look for `knowledge/prds/*.md`
 3. Ask the user
  
@@ -34,19 +34,19 @@ If not provided, detect from context in this order:
  
 ### Step 2: Readiness Validation
  
-Read the PRD and evaluate against these gates. **All Critical gates must pass before proceeding.**
+Read the PRD and evaluate against these gates. Table shapes, refs and status words follow skill `kaos-prd-skills:kaos-prd-format` (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). If it cannot be read, stop and tell the user to install it; do not write PRD tables from memory. **All Critical gates must pass before proceeding.**
  
 #### Critical Gates (blocking)
  
 **Open questions resolved:**
-Scan `## 14. Open Questions`. Any row with `Status: open` is a blocker unless it has `Due: During implementation` explicitly. If blocking open questions exist, list them and stop.
+Scan `## 14. Open Questions`. Any `OQ-NN` row whose Status cell starts with `open` is a blocker unless it has `Due: During implementation` explicitly. If blocking open questions exist, list them and stop.
  
 ```markdown
 ⛔ Cannot start — [N] blocking open questions unresolved:
  
-| # | Question | Owner | Due |
+| Ref | Question | Owner | Due |
 |---|---|---|---|
-| Q-N | [text] | [owner] | [due] |
+| OQ-NN | [text] | [owner] | [due] |
  
 Resolve these before starting. Run `/kaos-prd-start` again after resolution.
 ```
@@ -70,8 +70,8 @@ If front matter `status: closed` or `status: implemented` — stop. PRD is alrea
 #### Advisory Checks (non-blocking, reported)
  
 - Features with `Defer? = ❌` that have unresolved `Decision Refs` — flag
-- Threats with `severity: Critical` and `status: open` — flag
-- Features with no acceptance criteria mapped — flag
+- Threats with Severity `Critical` and Status `open` — flag
+- Features with an empty `ACs` cell, or ACs listed under no feature — flag
  
 ---
  
@@ -118,31 +118,36 @@ status: active
 last_updated: [today's date]
 ```
  
-Commit this change:
+Shape check, then commit this change. Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports in this file (never by weakening content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-skills:kaos-prd-format` and say `prd-check: not run` in the PR body.
  
 ```bash
+git checkout -b prd-[issue-id]/activate origin/prod
 git add knowledge/prds/[issue-id]-[name].md
-git commit -m "docs(prd-[issue-id]): activate PRD #[issue-id] [skip ci]
- 
+git commit -m "docs(prd-[issue-id]): activate PRD - status draft to active
+
 - Status: draft → active
 - All blocking gates passed
 - Platform state verified
- 
+
 Refs #[issue-id]"
-git pull --rebase origin main && git push origin main
+git push -u origin prd-[issue-id]/activate
+gh pr create --base prod --title "docs(prd-[issue-id]): activate PRD - status draft to active" --body "Refs #[issue-id]"
 ```
+
+The change reaches `prod` only through this pull request: never push to `prod` or `main`, no `[skip ci]`. The author does not approve their own PR.
  
 ---
  
 ### Step 5: Create Implementation Branch
  
 ```bash
-git checkout main
-git pull origin main
-git checkout -b feature/prd-[issue-id]-[kebab-case-name]
+git fetch origin
+git checkout -b feature/prd-[issue-id]-[kebab-case-name] origin/prod
 git push -u origin feature/prd-[issue-id]-[kebab-case-name]
 ```
  
+`prod` is the trunk of the kaos repo; in another repo, branch from that repo's trunk. The branch name carries the PRD number, and pull requests from it go to the trunk with the PRD number in the title.
+
 If already on a feature branch that matches this PRD — confirm and keep it. Do not create a duplicate.
  
 ---

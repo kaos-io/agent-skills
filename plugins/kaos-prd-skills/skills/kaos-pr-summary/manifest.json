@@ -2,7 +2,7 @@
   "$schema": "../../../../manifest.schema.json",
   "name": "kaos-pr-summary",
   "type": "skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entry": "SKILL.md",
   "description": "Generate a structured PR summary for KAOS platform changes with PRD alignment and knowledge capture.",
   "produces": {
@@ -14,7 +14,9 @@
     "chunk_types": ["architectural-decision", "constraint", "acceptance-criterion"],
     "tools": ["kaos:schema", "kaos:list", "kaos:validate"]
   },
-  "dependencies": {},
+  "dependencies": {
+    "skills": ["kaos-prd-format@^1.0.0"]
+  },
   "tags": ["pull-request", "kaos", "documentation", "knowledge-capture"],
   "author": "kaos-io",
   "license": "Apache-2.0"

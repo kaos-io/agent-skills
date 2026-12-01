@@ -15,7 +15,7 @@ Generate a structured pull request summary that captures what changed, why, and 
 Identify:
 - What files changed (read the diff or `git diff`)
 - What resource types are affected (KubeOrg, KubePool, KubeProject, KubeApp)
-- Whether there is an active PRD (check branch name for `prd-[N]` or commit messages for `Refs #N`)
+- Whether there is an active PRD (check branch name for `prd-[N]` or commit messages for `Refs #N`). If there is one, the branch name must carry the PRD number
 
 If resource types are affected, fetch the schema:
 ```
@@ -56,7 +56,14 @@ Reference any patterns, gotchas, or conventions discovered.]
 - [ ] `kaos:validate(resource_type="[resource]", field="[field]", value="[value]")` passes
 ```
 
-### Step 3: Knowledge Flywheel Check
+### Step 3: PR Title and Branch
+
+When a PRD is linked, the PR title carries the PRD number and the refs it serves; a mention only in the body does not link the work to the PRD. Open the PR against the repo's trunk (`prod` in the kaos repo) with:
+
+- implementation changes: `feat(<area>): <what> (PRD [N] AC-NN)`
+- PRD-file-only changes: `docs(prd-[N]): <what> (F-NN, AC-NN)`; see skill `kaos-prd-skills:kaos-prd-format` (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). If it cannot be read, stop and tell the user to install it; do not write PRD tables from memory. Such a PR is opened per that skill's git flow and is never self-approved.
+
+### Step 4: Knowledge Flywheel Check
 
 Before finishing, ask:
 

@@ -26,16 +26,16 @@ Identify the single highest-priority task to work on next for an active PRD. Thi
 If `[issue-id]` is provided — use it directly.
  
 If not — detect from context:
-1. Current branch: `feature/prd-[N]-*` → use PRD N
+1. Current branch: `prd-[N]/*` or `feature/prd-[N]-*` → use PRD N
 2. Recent conversation: explicit PRD reference → use that
 3. Modified `knowledge/prds/*.md` file → use that PRD
 4. Ask the user
  
-Read the full PRD file. Build an internal model of:
+Read the full PRD file (table shapes, refs and status words follow skill `kaos-prd-skills:kaos-prd-format`; in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). If it cannot be read, stop and tell the user to install it; do not write PRD tables from memory. Build an internal model of:
 - Which features (`F-NN`) have all their ACs passing
-- Which ACs are `pending`, `failed`, or `blocked`
-- Which threats are `open` and `critical`
-- Which open questions are `open` and have `Due: During F-NN`
+- Which ACs are pending, and of those which are failed (Status cell starts `pending: failed`) or blocked (`pending: blocked`)
+- Which threats are `open` with Severity `Critical`
+- Which open questions (`OQ-NN`) are `open` and have `Due: During F-NN`
  
 ---
  
@@ -103,11 +103,11 @@ For each pending feature, evaluate:
  
 Apply this priority order:
  
-1. **Fix a failing acceptance criterion** — if any AC is `failed`, fixing it takes absolute priority over starting new work. A failing AC means something believed complete is broken.
+1. **Fix a failing acceptance criterion** — if any AC is failed (`pending: failed …`), fixing it takes absolute priority over starting new work. A failing AC means something believed complete is broken.
  
 2. **Critical-path feature not yet started** — `Defer? = ❌`, all dependencies met, lowest feature number (follow the dependency chain order).
  
-3. **Resolve an open question blocking the next critical-path feature** — if Q-N has `Due: Before F-NN start` and F-NN is the next critical-path item, resolving the question is the task.
+3. **Resolve an open question blocking the next critical-path feature** — if OQ-NN has `Due: Before F-NN start` and F-NN is the next critical-path item, resolving the question is the task.
  
 4. **High-leverage feature** — unlocks the most downstream work.
  

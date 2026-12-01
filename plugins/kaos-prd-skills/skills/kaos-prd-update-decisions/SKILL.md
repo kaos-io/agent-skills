@@ -6,7 +6,7 @@ user-invocable: true
 
 # KAOS PRD Update Decisions
 
-Capture design decisions, architectural changes, and strategic choices made during conversations or implementation work and reflect them in the PRD. This skill ensures the PRD remains the source of truth as decisions evolve — it does not let decisions live only in conversation history.
+Capture design decisions, architectural changes, and strategic choices made during conversations or implementation work and reflect them in the PRD. Table shapes, refs, status words and dates follow skill `kaos-prd-skills:kaos-prd-format`; load it first (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). If it cannot be read, stop and tell the user to install it; do not write PRD tables from memory. It overrides any example below. This skill ensures the PRD remains the source of truth as decisions evolve — it does not let decisions live only in conversation history.
 
 **Every significant decision made during implementation must be recorded here before the PRD is considered accurate.**
 
@@ -94,8 +94,11 @@ For each decision, determine which PRD sections need updating:
 | Option resolved from `## 6. Architectural Decisions` | Update decision block status, mark recommendation as accepted |
 | New constraint discovered | `## 5. Constraints` — add `### CON-NN` |
 | Existing constraint strengthened | Update `CON-NN` statement or enforcement mechanism |
-| Open question answered | `## 14. Open Questions` — mark resolved, add resolution |
-| Feature scope change | `## 7. Feature Requirements` — update description, decision refs |
+| Open question answered | `## 14. Open Questions` — set the `OQ-NN` Status cell to `decided <date> — <answer>` |
+| New open question | `## 14. Open Questions` — add an `OQ-NN` row, Status `open` |
+| New acceptance criterion | `## 9. Acceptance Criteria` — add an `AC-NN` row, Status `pending`, and add it to its feature's `ACs` cell in `## 7` |
+| Feature scope change | `## 7. Feature Requirements` — update description, decision refs, `ACs` cell |
+| New feature | `## 7. Feature Requirements` — add an `F-NN` row that lists its criteria in the `ACs` cell |
 | New risk identified | `## 10. Threat Register` — add `T-NN` row |
 | Risk mitigated by decision | Update `T-NN` status and mitigation description |
 | AC verification method changed | `## 9. Acceptance Criteria` — update `How to Verify` |
@@ -128,7 +131,7 @@ Show all proposed changes before writing:
 | `## 3. Architectural Rationale` | Add `### 3.N [title]` — [summary of content] |
 | `## 5. Constraints` | Add `CON-NN — [title]` — [statement] |
 | `## 6. Architectural Decisions` | Mark `D-NN` as `accepted` |
-| `## 14. Open Questions` | Resolve `Q-N` — resolution: "[answer]" |
+| `## 14. Open Questions` | Set `OQ-NN` Status to `decided [date] — [answer]` |
 
 ---
 
@@ -163,10 +166,10 @@ Every `CON-NN` must include:
 Change `status: proposed` → `status: accepted` or `status: superseded` with `superseded_by: [D-NN]`.
 
 **For new threats:**
-Follow the existing threat table format. Include severity, initial status of `open`, affected features, and concrete mitigation.
+Follow the existing threat table format. Ref `T-NN` (next free number, zero-padded), Severity one of `Critical`, `High`, `Medium`, `Low`, `Info`, Status `open`, affected `F-NN` refs in `Features`, and a concrete mitigation.
 
 **For open question resolution:**
-Add `resolution: "[answer]"` field to the table row. Change `status: open` → `status: resolved`.
+There is no resolution field. Replace the Status cell of the `OQ-NN` row with `decided <date the decision was made> — <answer>` (one date, under 300 characters). A new question is added as the next free `OQ-NN` row with Status `open`.
 
 ---
 
@@ -182,25 +185,29 @@ Increment the version on every decision update so the extraction pipeline knows 
 
 ---
 
-### Step 7: Commit
+### Step 7: Shape Check, Commit and Pull Request
+
+**Shape check.** Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports in this file (never by weakening content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-skills:kaos-prd-format` and say `prd-check: not run` in the PR body.
 
 ```bash
+git checkout -b prd-[issue-id]/decisions-[kebab-case-summary] origin/prod
 git add knowledge/prds/[issue-id]-[name].md
 
-git commit -m "docs(prd-[issue-id]): capture design decisions - [brief summary] [skip ci]
+git commit -m "docs(prd-[issue-id]): capture design decisions - [brief summary] (F-NN, AC-NN)
 
 Decisions captured:
 - [D-NN or decision title]: [one line]
 - [CON-NN or constraint title]: [one line]
-- [Q-N resolved]: [one line]
+- [OQ-NN decided]: [one line]
 
 PRD version: [new version]
 Refs #[issue-id]"
 
-git pull --rebase origin main && git push origin main
+git push -u origin prd-[issue-id]/decisions-[kebab-case-summary]
+gh pr create --base prod --title "docs(prd-[issue-id]): capture design decisions - [brief summary] (F-NN, AC-NN)" --body "Refs #[issue-id]"
 ```
 
-Always use `[skip ci]` for PRD documentation updates.
+Put the F-/AC- refs the decisions touch in the title. The change reaches `prod` only through this pull request: never push to `prod` or `main`, no `[skip ci]`. The author does not approve their own PR.
 
 ---
 

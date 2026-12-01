@@ -1,12 +1,12 @@
 ---
 name: kaos-prd-complete
-description: Finalise a PRD that is fully implemented or close one that is no longer needed. Archives the PRD file, updates the GitHub issue with a completion summary, and closes the issue. Two modes - implemented and closed.
+description: Finalise a PRD that is fully implemented or close one that is no longer needed. Sets the PRD status, updates the GitHub issue with a completion summary, and closes the issue. Two modes - implemented and closed.
 user-invocable: true
 ---
 
 # KAOS PRD Complete
 
-Finalise the lifecycle of a PRD. This skill handles two distinct scenarios with a shared workflow: a PRD that has been fully implemented (all critical ACs passing), and a PRD that is being closed without full implementation (superseded, out of scope, already implemented elsewhere, or deferred indefinitely).
+Finalise the lifecycle of a PRD. Table shapes, refs, status words and dates follow skill `kaos-prd-skills:kaos-prd-format`; load it first (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). If it cannot be read, stop and tell the user to install it; do not write PRD tables from memory. It overrides any example below. This skill handles two distinct scenarios with a shared workflow: a PRD that has been fully implemented (all critical ACs passing), and a PRD that is being closed without full implementation (superseded, out of scope, already implemented elsewhere, or deferred indefinitely).
 
 The distinction matters because the knowledge base must accurately represent why a PRD stopped — "implemented" and "closed without implementation" are different states that the extraction pipeline treats differently.
 
@@ -22,8 +22,8 @@ The distinction matters because the knowledge base must accurately represent why
 
 If the mode is not specified, the skill determines it automatically:
 
-- If all `AC-NN` rows with critical features have `status: passed` → **implemented mode**
-- If any critical AC is still `pending` or `failed` → **ask the user to confirm** whether they intend to close without full implementation
+- If all `AC-NN` rows with critical features have a Status cell starting `passed` → **implemented mode**
+- If any critical AC is still pending (including `pending: failed …` and `pending: blocked …`) → **ask the user to confirm** whether they intend to close without full implementation
 
 ```markdown
 ⚠️ Not all critical acceptance criteria are passing:
@@ -36,6 +36,34 @@ Are you closing this PRD as:
 1. **Implemented** — all requirements are satisfied (override AC status)
 2. **Closed** — closing without full implementation (provide reason)
 ```
+
+---
+
+**Order of work.** Update the PRD file (Step 2), run the shared PR step below, and STOP until the owner has merged the PR. Only after the merge do the issue steps run (completion comment and issue close). The PR body uses `Refs #[issue-id]`, never `Closes`, so this skill's own step posts the summary and closes the issue.
+
+---
+
+## Shared Step: Shape Check, Commit and Pull Request (before any issue step)
+
+**Shape check.** Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports in this file (never by weakening content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-skills:kaos-prd-format` and say `prd-check: not run` in the PR body.
+
+```bash
+git checkout -b prd-[issue-id]/[implemented|close] origin/prod
+git add knowledge/prds/[issue-id]-[name].md
+git status  # verify only the PRD file changed
+
+git commit -m "docs(prd-[issue-id]): [implemented|close] PRD - [feature-name]
+
+- Status: [active|implemented] → [implemented|closed]
+- [One line summary of outcome]
+
+Refs #[issue-id]"
+
+git push -u origin prd-[issue-id]/[implemented|close]
+gh pr create --base prod --title "docs(prd-[issue-id]): [implemented|close] PRD - [feature-name]" --body "Refs #[issue-id]"
+```
+
+The change reaches `prod` only through this pull request: never push to `prod` or `main`, no `[skip ci]`. The author does not approve their own PR. The file is not moved. **Then STOP.** Do not edit or close the GitHub issue until the owner has merged this PR; tell the user the PR link and wait.
 
 ---
 
@@ -59,8 +87,8 @@ Present final AC summary:
 
 | AC | Status | Verification |
 |---|---|---|
-| AC-NN | ✅ passed | MCP verified / Git evidence / Asserted |
-| AC-NN | ✅ passed | ... |
+| AC-NN | passed [date] | MCP verified / Git evidence / Asserted |
+| AC-NN | passed [date] | ... |
 
 **All [N] critical acceptance criteria: PASSING**
 
@@ -68,7 +96,7 @@ Threats:
 - [N] mitigated, [N] closed, [N] still open (expected ongoing)
 
 Open questions:
-- [N] resolved, [N] deferred
+- [N] answered or decided, [N] dropped (out of scope)
 
 Ready to mark as implemented.
 ```
@@ -83,16 +111,17 @@ implemented_date: [today's date]
 prd_version: [final version]
 ```
 
-Update any remaining `status: pending` ACs that the user has confirmed are satisfied. Update threat statuses if mitigations are now permanent.
+Update any remaining pending ACs that the user has confirmed are satisfied: write the Status cell as `passed <today's date> — <evidence>` (one date, no emoji). Update threat statuses the same way (`mitigated <date> — <what is in place>`) if mitigations are now permanent. The file keeps its shape: `ACs` cells, refs and `OQ-NN` rows stay as they are.
 
-### Step 3: Archive PRD File
+### Step 3: Keep the File in Place
 
-```bash
-mkdir -p knowledge/prds/done
-git mv knowledge/prds/[issue-id]-[name].md knowledge/prds/done/[issue-id]-[name].md
-```
+The PRD file stays at `knowledge/prds/[issue-id]-[name].md`. Never move it to a sub-directory: the delivery dashboard lists only that directory. Closing the tracking issue (Step 6) is what marks the PRD closed; the front-matter `status` is the finished value set in Step 2.
 
-### Step 4: Update GitHub Issue Body
+### Step 4: Open the PR and Wait for the Merge
+
+Run the shared PR step above, then stop until the owner has merged it.
+
+### Step 5: Update GitHub Issue Body
 
 ```bash
 gh issue edit [issue-id] --body "$(cat <<'EOF'
@@ -121,14 +150,14 @@ If nothing changed: "Implemented as specified."]
 
 ---
 
-**PRD Archive**: See [knowledge/prds/done/[issue-id]-[name].md](./knowledge/prds/done/[issue-id]-[name].md)
+**PRD**: See [knowledge/prds/[issue-id]-[name].md](./knowledge/prds/[issue-id]-[name].md)
 **Status**: ✅ IMPLEMENTED
 **Implemented**: [Date]
 EOF
 )"
 ```
 
-### Step 5: Close GitHub Issue
+### Step 6: Close GitHub Issue
 
 ```bash
 gh issue close [issue-id] --comment "$(cat <<'EOF'
@@ -157,9 +186,9 @@ gh issue close [issue-id] --comment "$(cat <<'EOF'
 [If nothing: "All scope was delivered as specified."]
 [If something: list features with `Defer? = ✅` and which future phase they move to]
 
-### PRD Archive
+### PRD
 
-`knowledge/prds/done/[issue-id]-[name].md`
+`knowledge/prds/[issue-id]-[name].md`
 
 Implemented: [Date]
 EOF
@@ -201,20 +230,21 @@ Add a closure note at the top of the PRD body, immediately after front matter:
 > **CLOSED — [Date]**
 > **Reason**: [closure reason category] — [explanation]
 > **Reference**: [link to superseding PRD, external implementation, or other reference]
-> This PRD is archived for historical context. The decisions and rationale documented here
+> This PRD is kept for historical context. The decisions and rationale documented here
 > remain valid as product knowledge even though implementation did not proceed.
 ```
 
 **Do not delete content.** Rationale sections, constraints, and rejected alternatives in a closed PRD are still valid knowledge for the RAG pipeline. An agent asking "why was X approach considered and rejected?" should still find that answer even in closed PRDs.
 
-### Step 3: Archive PRD File
+### Step 3: Keep the File in Place
 
-```bash
-mkdir -p knowledge/prds/done
-git mv knowledge/prds/[issue-id]-[name].md knowledge/prds/done/[issue-id]-[name].md
-```
+The PRD file stays at `knowledge/prds/[issue-id]-[name].md`. Never move it to a sub-directory: the delivery dashboard lists only that directory. Closing the tracking issue (Step 6) is what marks the PRD closed; the front-matter `status` is the finished value set in Step 2.
 
-### Step 4: Update GitHub Issue Body
+### Step 4: Open the PR and Wait for the Merge
+
+Run the shared PR step above, then stop until the owner has merged it.
+
+### Step 5: Update GitHub Issue Body
 
 ```bash
 gh issue edit [issue-id] --body "$(cat <<'EOF'
@@ -236,14 +266,14 @@ gh issue edit [issue-id] --body "$(cat <<'EOF'
 
 ---
 
-**PRD Archive**: See [knowledge/prds/done/[issue-id]-[name].md](./knowledge/prds/done/[issue-id]-[name].md)
+**PRD**: See [knowledge/prds/[issue-id]-[name].md](./knowledge/prds/[issue-id]-[name].md)
 **Status**: ⏸️ CLOSED — [closure reason category]
 **Closed**: [Date]
 EOF
 )"
 ```
 
-### Step 5: Close GitHub Issue
+### Step 6: Close GitHub Issue
 
 ```bash
 gh issue close [issue-id] --comment "$(cat <<'EOF'
@@ -259,33 +289,15 @@ gh issue close [issue-id] --comment "$(cat <<'EOF'
 
 **What this means for the knowledge base:**
 The architectural rationale and constraints documented in this PRD remain valid product knowledge
-and will continue to be retrievable via the RAG pipeline from the archive location.
+and will continue to be retrievable via the RAG pipeline from the PRD file.
 
-PRD archived: `knowledge/prds/done/[issue-id]-[name].md`
+PRD file: `knowledge/prds/[issue-id]-[name].md`
 Closed: [Date]
 EOF
 )"
 ```
 
 ---
-
-## Shared Final Step: Commit and Push
-
-```bash
-git add .
-git status  # verify PRD moved to done/, no other changes
-
-git commit -m "docs(prd-[issue-id]): [implemented|close] PRD #[issue-id] - [feature-name] [skip ci]
-
-- Status: [active|implemented] → [implemented|closed]
-- Archived: knowledge/prds/done/[issue-id]-[name].md
-- GitHub issue #[issue-id] closed
-- [One line summary of outcome]
-
-Closes #[issue-id]"
-
-git pull --rebase origin main && git push origin main
-```
 
 ---
 
@@ -296,15 +308,15 @@ draft
   ↓ /kaos-prd-start
 active
   ↓ /kaos-prd-complete (all critical ACs passing)
-implemented  →  archived to knowledge/prds/done/
+implemented  →  file stays in knowledge/prds/, issue closed
 
 active
   ↓ /kaos-prd-complete (closure mode)
-closed  →  archived to knowledge/prds/done/
+closed  →  file stays in knowledge/prds/, issue closed
 
 draft
   ↓ /kaos-prd-complete (closure mode — never started)
-closed  →  archived to knowledge/prds/done/
+closed  →  file stays in knowledge/prds/, issue closed
 ```
 
 **Reasoning behind the distinction:**
@@ -314,6 +326,6 @@ Both states preserve knowledge. Neither deletes content.
 
 ## Notes
 
-- The `PRD` label on the GitHub issue must remain even after closure. The Argo Workflow extraction pipeline uses it to determine which issues to process. A closed issue with the `PRD` label will have its archive location extracted into the knowledge base.
+- The `PRD` label on the GitHub issue must remain even after closure. It is how the issue stays recognised as a PRD tracker.
 - Do not remove the `PRD` label during closure — only the status changes.
-- If the PRD file is deleted rather than archived, the knowledge base loses its rationale chunks permanently. Always move to `done/`, never delete.
+- If the PRD file is deleted, the knowledge base loses its rationale chunks permanently. Never delete it and never move it out of `knowledge/prds/`.

@@ -1,7 +1,7 @@
 {
   "name": "kaos-agent-skills",
   "description": "Official agentic artifact registry for the KAOS platform.",
-  "generated_at": "2026-04-03T21:56:46Z",
+  "generated_at": "2026-12-01T18:39:33Z",
   "artifacts": [
     {
       "name": "kaos-composition-debug",
@@ -152,7 +152,7 @@
     {
       "name": "kaos-pr-summary",
       "type": "skill",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-pr-summary",
       "entry": "SKILL.md",
       "description": "Generate a structured PR summary for KAOS platform changes with PRD alignment and knowledge capture.",
@@ -179,20 +179,24 @@
           "kaos:validate"
         ]
       },
-      "dependencies": {}
+      "dependencies": {
+        "skills": [
+          "kaos-prd-format@^1.0.0"
+        ]
+      }
     },
     {
       "name": "kaos-prd-complete",
       "type": "skill",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-prd-complete",
       "entry": "SKILL.md",
-      "description": "Finalise an implemented PRD or close one that is no longer needed, and archive it.",
+      "description": "Finalise an implemented PRD or close one that is no longer needed, and keep the file in place with its final status.",
       "tags": [
         "prd",
         "product",
         "completion",
-        "archive",
+        "status",
         "kaos"
       ],
       "produces": {
@@ -200,7 +204,7 @@
           "acceptance-criterion"
         ],
         "label": "PRD",
-        "output_path": "knowledge/prds/done/"
+        "output_path": "knowledge/prds/"
       },
       "consumes": {
         "chunk_types": [
@@ -215,14 +219,15 @@
       },
       "dependencies": {
         "skills": [
-          "kaos-prd-update-progress@^1.0.0"
+          "kaos-prd-update-progress@^1.0.0",
+          "kaos-prd-format@^1.0.0"
         ]
       }
     },
     {
       "name": "kaos-prd-create",
       "type": "skill",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-prd-create",
       "entry": "SKILL.md",
       "description": "Create a new KAOS PRD file with RAG-optimised structure and open a GitHub issue.",
@@ -253,12 +258,40 @@
           "kaos:knowledge"
         ]
       },
+      "dependencies": {
+        "skills": [
+          "kaos-prd-format@^1.0.0"
+        ]
+      }
+    },
+    {
+      "name": "kaos-prd-format",
+      "type": "skill",
+      "version": "1.0.0",
+      "path": "plugins/kaos-prd-skills/skills/kaos-prd-format",
+      "entry": "SKILL.md",
+      "description": "The PRD format standard every kaos-prd skill follows: front matter, table shapes, refs, status words and dates, git flow, shape check.",
+      "tags": [
+        "prd",
+        "format",
+        "standard",
+        "kaos"
+      ],
+      "produces": {
+        "chunk_types": [],
+        "label": "",
+        "output_path": ""
+      },
+      "consumes": {
+        "chunk_types": [],
+        "tools": []
+      },
       "dependencies": {}
     },
     {
       "name": "kaos-prd-next",
       "type": "skill",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-prd-next",
       "entry": "SKILL.md",
       "description": "Identify the single highest-priority task to work on next for an active PRD.",
@@ -288,14 +321,15 @@
       },
       "dependencies": {
         "skills": [
-          "kaos-prd-start@^1.0.0"
+          "kaos-prd-start@^1.0.0",
+          "kaos-prd-format@^1.0.0"
         ]
       }
     },
     {
       "name": "kaos-prd-sprint",
       "type": "skill",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-prd-sprint",
       "entry": "SKILL.md",
       "description": "PRD workflow orchestrator that replaces 4 manual skill invocations with a single command. Picks next AC, generates plan, delegates to agent, verifies, and auto-updates PRD progress.",
@@ -330,14 +364,15 @@
         "skills": [
           "kaos-prd-start@^1.0.0",
           "kaos-prd-next@^1.0.0",
-          "kaos-prd-update-progress@^1.0.0"
+          "kaos-prd-update-progress@^1.0.0",
+          "kaos-prd-format@^1.0.0"
         ]
       }
     },
     {
       "name": "kaos-prd-start",
       "type": "skill",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-prd-start",
       "entry": "SKILL.md",
       "description": "Validate PRD readiness, check platform state, and create the implementation branch.",
@@ -366,14 +401,15 @@
       },
       "dependencies": {
         "skills": [
-          "kaos-prd-create@^1.0.0"
+          "kaos-prd-create@^1.0.0",
+          "kaos-prd-format@^1.0.0"
         ]
       }
     },
     {
       "name": "kaos-prd-update-decisions",
       "type": "skill",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-prd-update-decisions",
       "entry": "SKILL.md",
       "description": "Capture architectural decisions and design changes into the PRD during implementation.",
@@ -407,14 +443,15 @@
       },
       "dependencies": {
         "skills": [
-          "kaos-prd-next@^1.0.0"
+          "kaos-prd-next@^1.0.0",
+          "kaos-prd-format@^1.0.0"
         ]
       }
     },
     {
       "name": "kaos-prd-update-progress",
       "type": "skill",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-prd-update-progress",
       "entry": "SKILL.md",
       "description": "Update PRD acceptance criteria, threat, and open question statuses based on completed work.",
@@ -448,7 +485,8 @@
       },
       "dependencies": {
         "skills": [
-          "kaos-prd-next@^1.0.0"
+          "kaos-prd-next@^1.0.0",
+          "kaos-prd-format@^1.0.0"
         ]
       }
     }

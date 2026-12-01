@@ -2,7 +2,7 @@
   "$schema": "../../../../manifest.schema.json",
   "name": "kaos-prd-sprint",
   "type": "skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "entry": "SKILL.md",
   "description": "PRD workflow orchestrator that replaces 4 manual skill invocations with a single command. Picks next AC, generates plan, delegates to agent, verifies, and auto-updates PRD progress.",
   "produces": {
@@ -15,7 +15,7 @@
     "tools": ["kaos:list", "kaos:get", "kaos:status", "kaos:knowledge"]
   },
   "dependencies": {
-    "skills": ["kaos-prd-start@^1.0.0", "kaos-prd-next@^1.0.0", "kaos-prd-update-progress@^1.0.0"]
+    "skills": ["kaos-prd-start@^1.0.0", "kaos-prd-next@^1.0.0", "kaos-prd-update-progress@^1.0.0", "kaos-prd-format@^1.0.0"]
   },
   "tags": ["prd", "sprint", "orchestration", "workflow", "kaos"],
   "author": "kaos-io",
