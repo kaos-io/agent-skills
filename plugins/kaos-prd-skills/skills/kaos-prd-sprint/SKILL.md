@@ -33,7 +33,7 @@ If not — detect from context:
 3. Modified `knowledge/prds/*.md` file → use that PRD
 4. Ask the user
 
-Read the full PRD file. Build an internal model of all features, ACs, threats, and open questions with their statuses.
+Read the full PRD file (table shapes, refs and status words follow skill `kaos-prd-format`; in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill). Build an internal model of all features, ACs, threats, and open questions with their statuses.
 
 ---
 
@@ -42,9 +42,9 @@ Read the full PRD file. Build an internal model of all features, ACs, threats, a
 Scan for the highest-priority unimplemented acceptance criterion.
 
 **Priority order** (same as `kaos-prd-next`):
-1. Fix a **failing** AC — broken things take absolute priority
+1. Fix a **failing** AC (Status cell starts `pending: failed`) — broken things take absolute priority
 2. **Critical-path** feature AC — `Defer? = ❌`, dependencies met, lowest feature number
-3. Resolve **blocking open question** — if Q-N blocks the next critical-path item
+3. Resolve **blocking open question** — if OQ-NN blocks the next critical-path item
 4. **High-leverage** feature AC — unlocks the most downstream work
 5. **Parallel-safe** AC — can run alongside current work
 
@@ -167,10 +167,11 @@ After the agent completes, verify the work:
 ```
 
 **If PASSED:**
-- Auto-update the PRD: mark AC-NN as `passed`
+- Auto-update the PRD: write the AC-NN Status cell as `passed <today's date> — <evidence>`
 - Follow the same process as `/kaos-prd-update-progress`:
   - Update the AC status in the PRD file
-  - Commit the PRD update
+  - Shape check: `kaos-ops prd-check --strict <PRD file>` when `kaos-ops` is on PATH (fix every ERROR it reports, never by weakening content); otherwise walk the checklist in `kaos-prd-format` and say `prd-check: not run` in the PR body
+  - Commit the PRD file alone as `docs(prd-[N]): AC-NN passed (F-NN, AC-NN)` and land it by pull request to `prod`
   - Output confirmation
 
 **If FAILED:**
@@ -178,7 +179,7 @@ After the agent completes, verify the work:
 - Ask the user:
   - **Retry** — go back to Step 5 with additional context about the failure
   - **Modify plan** — go back to Step 3 with adjusted approach
-  - **Skip** — mark as `pending` and move to next AC
+  - **Skip** — write the Status cell as `pending: failed <today's date> <what failed>` (it stays pending) and move to next AC
 
 ---
 

@@ -108,6 +108,8 @@ gh label create "PRD" \
 Create the file at `knowledge/prds/[issue-id]-[kebab-case-name].md`.
  
 The file must include valid YAML front matter — the extraction pipeline reads this to classify chunks. Use the schema defined in the KAOS RAG documentation guidelines.
+
+**Before writing the file, load skill `kaos-prd-format`** (in a hand-copied install, read `kaos-prd-format/SKILL.md` next to this skill) and follow it. It is the single source for table headers, refs, status words, dates and git flow, and it overrides any example below.
  
 **Required front matter:**
  
@@ -156,17 +158,17 @@ extracted_chunks:
 ### D-NN — [Decision title]
 [One subsection per decision — each must include: options table, recommendation, rationale]
 ## 7. Feature Requirements
-[Table with columns: Ref | Feature | Owner | Effort | Priority | Defer? | Decision Refs | Rationale Refs | Description]
+[Table with columns: Ref | Feature | Owner | Effort | Priority | Defer? | Decision Refs | Rationale Refs | Description | ACs — refs F-NN; the ACs cell lists the AC-NN refs of that feature, every feature at least one]
 ## 8. Target File / System Structure
 ## 9. Acceptance Criteria
-[Table with columns: Ref | Criterion | How to Verify | Status]
+[Table with columns: Ref | Criterion | How to Verify | Status — refs AC-NN, each listed in exactly one feature's ACs cell]
 ## 10. Threat Register
-[Table with columns: ID | Threat | Severity | Status | Features | Mitigation]
+[Table with columns: Ref | Threat | Severity | Status | Features | Mitigation — refs T-NN; Severity is Critical, High, Medium, Low or Info]
 ## 11. Validation Strategy
 ## 12. Dependency Chain
 ## 13. Effort Summary
 ## 14. Open Questions
-[Table with columns: # | Question | Why It Matters | Owner | Due | Status]
+[Table with columns: Ref | Question | Why It Matters | Owner | Due | Status — refs OQ-NN]
 ```
  
 **Token sizing rules** (from KAOS RAG guidelines — mandatory):
@@ -175,9 +177,9 @@ extracted_chunks:
 - No `###` section above 500 tokens (will be force-split)
 - Each `##` section including all children: 50–2000 tokens
 - Code blocks: <30 lines. Mermaid diagrams are exempt.
-- Tables: <10 rows, or convert to prose subsections
+- Tables: <10 rows; split a longer table under `###` sub-headings that each repeat the header row. Never convert table rows to prose
  
-**Status field initial values:**
+**Status field initial values** (plain word, no date, no emoji — see `kaos-prd-format`):
 - All Acceptance Criteria: `pending`
 - All Threats: `open`
 - All Open Questions: `open`
@@ -213,23 +215,27 @@ The label is what triggers the Argo Workflow extraction pipeline. Without it, th
  
 ---
  
-### Step 5: Commit and Push
- 
+### Step 5: Shape Check, Commit and Pull Request
+
+**Shape check.** Run `kaos-ops prd-check --strict knowledge/prds/[issue-id]-[name].md` when `kaos-ops` is on PATH and fix every ERROR it reports (never by weakening the content, never by baselining). When it is not installed, walk the checklist in `kaos-prd-format` and write `prd-check: not run` in the PR body.
+
 ```bash
+git checkout -b prd-[issue-id]/create-[kebab-case-name] origin/prod
 git add knowledge/prds/[issue-id]-[name].md
- 
-git commit -m "docs(prd-[issue-id]): create PRD #[issue-id] - [feature-name] [skip ci]
- 
+
+git commit -m "docs(prd-[issue-id]): create PRD - [feature-name] (F-01 to F-NN)
+
 - Created PRD: [one-line description]
 - Defined [N] features, [N] constraints, [N] acceptance criteria
 - GitHub issue #[issue-id] labelled PRD — extraction pipeline triggered
- 
+
 Refs #[issue-id]"
- 
-git pull --rebase origin main && git push origin main
+
+git push -u origin prd-[issue-id]/create-[kebab-case-name]
+gh pr create --base prod --title "docs(prd-[issue-id]): create PRD - [feature-name] (F-01 to F-NN)" --body "Refs #[issue-id]"
 ```
- 
-Always use `[skip ci]` — PRD file creation does not require a CI run.
+
+PRD changes reach `prod` only through a pull request: never push to `prod` or `main`, no `[skip ci]`. The author does not approve their own PR.
  
 ---
  
@@ -240,6 +246,7 @@ Always use `[skip ci]` — PRD file creation does not require a CI run.
  
 **File**: knowledge/prds/[issue-id]-[name].md
 **GitHub Issue**: #[issue-id]
+**Pull request**: [PR link] (to `prod`, awaiting someone else's approval)
 **Label**: PRD ✅ (extraction pipeline will trigger on next sync)
  
 **Features defined**: [N]
