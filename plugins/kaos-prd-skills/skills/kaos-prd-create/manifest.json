@@ -2,7 +2,7 @@
   "$schema": "../../../../manifest.schema.json",
   "name": "kaos-prd-create",
   "type": "skill",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "entry": "SKILL.md",
   "description": "Create a new KAOS PRD file with RAG-optimised structure and open a GitHub issue.",
   "produces": {

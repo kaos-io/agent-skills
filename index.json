@@ -1,7 +1,7 @@
 {
   "name": "kaos-agent-skills",
   "description": "Official agentic artifact registry for the KAOS platform.",
-  "generated_at": "2026-12-01T18:48:07Z",
+  "generated_at": "2026-12-01T22:29:45Z",
   "artifacts": [
     {
       "name": "kaos-composition-debug",
@@ -188,7 +188,7 @@
     {
       "name": "kaos-prd-complete",
       "type": "skill",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-prd-complete",
       "entry": "SKILL.md",
       "description": "Finalise an implemented PRD or close one that is no longer needed, and keep the file in place with its final status.",
@@ -227,7 +227,7 @@
     {
       "name": "kaos-prd-create",
       "type": "skill",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-prd-create",
       "entry": "SKILL.md",
       "description": "Create a new KAOS PRD file with RAG-optimised structure and open a GitHub issue.",
@@ -267,10 +267,10 @@
     {
       "name": "kaos-prd-format",
       "type": "skill",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-prd-format",
       "entry": "SKILL.md",
-      "description": "The PRD format standard every kaos-prd skill follows: front matter, table shapes, refs, status words and dates, git flow, shape check.",
+      "description": "The PRD format standard every kaos-prd skill follows: front matter and category fields, table shapes, refs, status words and dates, git flow, shape check.",
       "tags": [
         "prd",
         "format",
@@ -409,7 +409,7 @@
     {
       "name": "kaos-prd-update-decisions",
       "type": "skill",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-prd-update-decisions",
       "entry": "SKILL.md",
       "description": "Capture architectural decisions and design changes into the PRD during implementation.",
@@ -451,7 +451,7 @@
     {
       "name": "kaos-prd-update-progress",
       "type": "skill",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-prd-update-progress",
       "entry": "SKILL.md",
       "description": "Update PRD acceptance criteria, threat, and open question statuses based on completed work.",

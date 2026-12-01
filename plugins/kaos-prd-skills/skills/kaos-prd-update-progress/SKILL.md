@@ -193,6 +193,7 @@ After confirmation, update the PRD file:
 4. Update front matter `last_updated` to today
 5. If front matter `status` is `draft` and any AC is now done — set `status: active` in the same edit
 6. If all critical ACs are now `passed` — propose changing front matter `status: active` → `status: implemented`
+7. Keep `domains`, `driver` and `kind` intact; if one is changed, update the issue's `domain/`, `driver/` and `kind/` labels to match
 
 If an AC row is added or renumbered, add it to its feature's `ACs` cell in the same edit.
 

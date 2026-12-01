@@ -2,7 +2,7 @@
   "$schema": "../../../../manifest.schema.json",
   "name": "kaos-prd-update-progress",
   "type": "skill",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "entry": "SKILL.md",
   "description": "Update PRD acceptance criteria, threat, and open question statuses based on completed work.",
   "produces": {
