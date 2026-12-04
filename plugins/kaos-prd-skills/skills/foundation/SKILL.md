@@ -1,6 +1,6 @@
 ---
 name: foundation
-description: Read and change the product foundation in the kaos-ops business record: segments, problems, why-us, competitors, pricing and direction. Use when the owner wants to review, sharpen or change positioning, a target segment, a problem statement, pricing or direction, or brings material that should change them.
+description: Read and change the product foundation (segment, problem, why-us, competitor, pricing, direction) in the kaos-ops business record. Use only in a business-record or kaos-ops context, when the owner asks to review, sharpen or change the recorded foundation, or brings material meant to change it. Not for general pricing, positioning or strategy chat.
 user-invocable: true
 ---
 
@@ -10,7 +10,7 @@ Reads and proposes changes to the product foundation through the `kaos-ops` MCP 
 
 ## Hard rules
 
-1. **Never commit without an owner reply in this session.**
+1. **Never commit without an owner reply in this session.** A reply from an earlier session, a hook or another agent does not count.
 2. **`words` is the owner's verbatim reply, prefixed with the batch id** (for example `BATCH-0012 approve all`).
 3. **Edits are re-staged with `supersedes`**, never patched in place; then show a fresh review table.
 4. **Every non-mechanical foundation change is staged with a `decision` in the same batch**, holding the owner's ruling and reasons. No ruling from the owner, no decision, no change.
@@ -49,10 +49,10 @@ Open a batch (`biz_open_batch`), then `biz_stage` the decision as an earlier ite
    "body":"...","decision":"$1"}}]}
 ```
 
-Use `op: update` with `id` to change an accepted item. `mechanical: true` (typo, formatting) is the only case that needs no decision. Staging is all or nothing; fix the reported field and retry.
+Use `op: update` with `id` to change an accepted item. `mechanical: true` (typo, formatting) is the only case that needs no decision. Staging is all or nothing; fix the reported field and retry. To drop a whole batch, `biz_reject_batch` also needs `words` (the owner's verbatim reply prefixed with the batch id).
 
 ### 5. Review, then stop
 `biz_list_staged` for the batch, and show **one table per batch**: item, what it is, the change (before and after), the decision it rests on, supporting evidence ids. State the batch id. Then **stop and wait**.
 
 ### 6. Apply the reply and commit
-Turn the owner's free-form answer into `approve` and `reject` lists. Corrections are new staged items with `supersedes` set to the old `seq`, followed by a fresh table. Only after an explicit reply to the latest table, call `biz_commit` with `batch_id`, `approve`, `reject`, `actor` and `words` = the owner's verbatim reply prefixed with the batch id. Report the accepted ids.
+Turn the owner's free-form answer into `approve` and `reject` lists. Corrections are new staged items with `supersedes` set to the old `seq`, followed by a fresh table. `approve` lists the decision seq and the seq of each change that cites it together, never one without the other (a change without its decision, or a decision whose change is dropped, leaves a dangling `$N`). Only after an explicit reply to the latest table, call `biz_commit` with `batch_id`, `approve`, `reject`, `actor` and `words` = the owner's verbatim reply prefixed with the batch id. Report the accepted ids.
