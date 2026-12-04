@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../../manifest.schema.json",
+  "name": "foundation",
+  "type": "skill",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "description": "Read and change the product foundation (segment, problem, why-us, competitor, pricing, direction) in the kaos-ops business record, each change staged with its decision and gated on owner approval.",
+  "produces": {
+    "chunk_types": [],
+    "label": "",
+    "output_path": ""
+  },
+  "consumes": {
+    "chunk_types": [],
+    "tools": ["kaos-ops:biz_get_foundation", "kaos-ops:biz_stage", "kaos-ops:biz_list_staged", "kaos-ops:biz_commit"]
+  },
+  "dependencies": {
+    "skills": []
+  },
+  "tags": ["business", "product", "foundation", "kaos"],
+  "author": "kaos-io",
+  "license": "Apache-2.0"
+}

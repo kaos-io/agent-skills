@@ -48,6 +48,8 @@ See [manifest.schema.json](manifest.schema.json) for the full schema.
 | [`kaos-prd-sprint`](plugins/kaos-prd-skills/skills/kaos-prd-sprint/) | `/kaos-prd-sprint [id]` | Pick, plan, delegate, verify, update progress |
 | [`kaos-pr-summary`](plugins/kaos-prd-skills/skills/kaos-pr-summary/) | `/kaos-pr-summary` | PR summary with PRD alignment |
 | [`kaos-prd-format`](plugins/kaos-prd-skills/skills/kaos-prd-format/) | loaded by the other skills | The PRD format standard: front matter, category fields, tables, refs, status words, git flow, shape check |
+| [`business-ingest`](plugins/kaos-prd-skills/skills/business-ingest/) | `/business-ingest` | Files evidence into the kaos-ops business record behind an owner approval gate |
+| [`foundation`](plugins/kaos-prd-skills/skills/foundation/) | `/foundation` | Reads and changes the product foundation, each change with its decision |
 
 ### PRD Lifecycle
 
