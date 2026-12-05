@@ -1,7 +1,7 @@
 {
   "name": "kaos-agent-skills",
   "description": "Official agentic artifact registry for the KAOS platform.",
-  "generated_at": "2026-12-01T22:33:43Z",
+  "generated_at": "2026-12-04T21:06:02Z",
   "artifacts": [
     {
       "name": "kaos-composition-debug",
@@ -143,6 +143,81 @@
           "kaos:delete",
           "kaos:status",
           "kaos:schema"
+        ]
+      },
+      "dependencies": {
+        "skills": []
+      }
+    },
+    {
+      "name": "business-ingest",
+      "type": "skill",
+      "version": "1.0.0",
+      "path": "plugins/kaos-prd-skills/skills/business-ingest",
+      "entry": "SKILL.md",
+      "description": "File away research, interviews, feedback, documents and links into the kaos-ops business record, with a one-table review and an explicit owner approval gate.",
+      "tags": [
+        "business",
+        "evidence",
+        "ingest",
+        "kaos"
+      ],
+      "produces": {
+        "chunk_types": [],
+        "label": "",
+        "output_path": ""
+      },
+      "consumes": {
+        "chunk_types": [],
+        "tools": [
+          "kaos-ops:biz_get_foundation",
+          "kaos-ops:biz_list_enhancements",
+          "kaos-ops:biz_get_record",
+          "kaos-ops:biz_seen_checksum",
+          "kaos-ops:biz_open_batch",
+          "kaos-ops:biz_stage",
+          "kaos-ops:biz_upload_url",
+          "kaos-ops:biz_list_staged",
+          "kaos-ops:biz_commit",
+          "kaos-ops:biz_reject_batch"
+        ]
+      },
+      "dependencies": {
+        "skills": []
+      }
+    },
+    {
+      "name": "foundation",
+      "type": "skill",
+      "version": "1.0.0",
+      "path": "plugins/kaos-prd-skills/skills/foundation",
+      "entry": "SKILL.md",
+      "description": "Read and change the product foundation (segment, problem, why-us, competitor, pricing, direction) in the kaos-ops business record, each change staged with its decision and gated on owner approval.",
+      "tags": [
+        "business",
+        "product",
+        "foundation",
+        "kaos"
+      ],
+      "produces": {
+        "chunk_types": [],
+        "label": "",
+        "output_path": ""
+      },
+      "consumes": {
+        "chunk_types": [],
+        "tools": [
+          "kaos-ops:biz_get_foundation",
+          "kaos-ops:biz_list_enhancements",
+          "kaos-ops:biz_get_record",
+          "kaos-ops:biz_list_evidence",
+          "kaos-ops:biz_history",
+          "kaos-ops:biz_unanswered_needs",
+          "kaos-ops:biz_open_batch",
+          "kaos-ops:biz_stage",
+          "kaos-ops:biz_list_staged",
+          "kaos-ops:biz_commit",
+          "kaos-ops:biz_reject_batch"
         ]
       },
       "dependencies": {

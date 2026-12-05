@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../../manifest.schema.json",
+  "name": "business-ingest",
+  "type": "skill",
+  "version": "1.0.0",
+  "entry": "SKILL.md",
+  "description": "File away research, interviews, feedback, documents and links into the kaos-ops business record, with a one-table review and an explicit owner approval gate.",
+  "produces": {
+    "chunk_types": [],
+    "label": "",
+    "output_path": ""
+  },
+  "consumes": {
+    "chunk_types": [],
+    "tools": [
+      "kaos-ops:biz_get_foundation",
+      "kaos-ops:biz_list_enhancements",
+      "kaos-ops:biz_get_record",
+      "kaos-ops:biz_seen_checksum",
+      "kaos-ops:biz_open_batch",
+      "kaos-ops:biz_stage",
+      "kaos-ops:biz_upload_url",
+      "kaos-ops:biz_list_staged",
+      "kaos-ops:biz_commit",
+      "kaos-ops:biz_reject_batch"
+    ]
+  },
+  "dependencies": {
+    "skills": []
+  },
+  "tags": [
+    "business",
+    "evidence",
+    "ingest",
+    "kaos"
+  ],
+  "author": "kaos-io",
+  "license": "Apache-2.0"
+}
