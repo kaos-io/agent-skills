@@ -1,7 +1,7 @@
 {
   "name": "kaos-agent-skills",
   "description": "Official agentic artifact registry for the KAOS platform.",
-  "generated_at": "2026-12-04T21:06:02Z",
+  "generated_at": "2026-12-05T13:35:01Z",
   "artifacts": [
     {
       "name": "kaos-composition-debug",
