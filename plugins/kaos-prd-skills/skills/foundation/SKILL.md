@@ -35,10 +35,12 @@ Walk the checklist for the kind before staging. Missing answers are open questio
 - **direction**: which problem and segment it serves, and what would make it wrong.
 
 ### 4. Stage with the decision first
+`actor` is the user's GitHub login from `gh api user --jq .login` (kaos-ops refuses free text such as "owner"); never pass a role or name.
+
 Open a batch (`biz_open_batch`), then `biz_stage` the decision as an earlier item and the foundation change after it, citing the decision as `$N` (the 1-based position in the same call):
 
 ```json
-{"batch_id":"BATCH-0012","actor":"owner","items":[
+{"batch_id":"BATCH-0012","actor":"<github-login>","items":[
  {"op":"create","kind":"decision","body":{
    "decided_on":"2026-01-20",
    "question":"Should acme-test-style small teams be the first segment?",
@@ -55,4 +57,4 @@ Use `op: update` with `id` to change an accepted item. `mechanical: true` (typo,
 `biz_list_staged` for the batch, and show **one table per batch**: item, what it is, the change (before and after), the decision it rests on, supporting evidence ids. State the batch id. Then **stop and wait**.
 
 ### 6. Apply the reply and commit
-Turn the owner's free-form answer into `approve` and `reject` lists. Corrections are new staged items with `supersedes` set to the old `seq`, followed by a fresh table. `approve` lists the decision seq and the seq of each change that cites it together, never one without the other (a change without its decision, or a decision whose change is dropped, leaves a dangling `$N`). Only after an explicit reply to the latest table, call `biz_commit` with `batch_id`, `approve`, `reject`, `actor` and `words` = the owner's verbatim reply prefixed with the batch id. Report the accepted ids.
+Turn the owner's free-form answer into `approve` and `reject` lists. Corrections are new staged items with `supersedes` set to the old `seq`, followed by a fresh table. `approve` lists the decision seq and the seq of each change that cites it together, never one without the other (a change without its decision, or a decision whose change is dropped, leaves a dangling `$N`). Only after an explicit reply to the latest table, call `biz_commit` with `batch_id`, `approve`, `reject`, `actor` (your GitHub login) and `words` = the owner's verbatim reply prefixed with the batch id. Report the accepted ids.
