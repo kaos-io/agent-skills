@@ -2,7 +2,7 @@
   "$schema": "../../../../manifest.schema.json",
   "name": "foundation",
   "type": "skill",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entry": "SKILL.md",
   "description": "Read and change the product foundation (segment, problem, why-us, competitor, pricing, direction) in the kaos-ops business record, each change staged with its decision and gated on owner approval.",
   "produces": {

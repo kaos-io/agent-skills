@@ -2,7 +2,7 @@
   "$schema": "../../../../manifest.schema.json",
   "name": "business-ingest",
   "type": "skill",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entry": "SKILL.md",
   "description": "File away research, interviews, feedback, documents and links into the kaos-ops business record, with a one-table review and an explicit owner approval gate.",
   "produces": {

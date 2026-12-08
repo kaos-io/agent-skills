@@ -11,7 +11,7 @@
       "name": "kaos-prd-skills",
       "source": "./plugins/kaos-prd-skills",
       "description": "Full KAOS PRD lifecycle — create, start, advance, track progress, capture decisions, and complete Product Requirements Documents. Includes sprint orchestrator and hooks that keep every session and agent on the framework, across compaction. Also business-ingest and foundation: file evidence and change the product foundation in the kaos-ops business record behind an owner approval gate.",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "author": {
         "name": "KubeCore"
       },
