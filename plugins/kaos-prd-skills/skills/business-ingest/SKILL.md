@@ -51,7 +51,7 @@ For each item propose:
 - **links** to claims (`ENH-NN/C-NN`) or foundation ids with a signal: `supports`, `contradicts`, or `new-need` (no target; a need nobody has answered yet). Look targets up first with `biz_get_foundation`, `biz_list_enhancements`, `biz_get_record`.
 
 ### 5. Open a batch and stage
-1. `biz_open_batch` with `actor` (the owner's handle) and an optional `note`. Keep the returned batch id.
+1. `biz_open_batch` with `actor` (your GitHub login from `gh api user --jq .login`; kaos-ops refuses free text such as "owner") and an optional `note`. Keep the returned batch id.
 2. `biz_stage` with `batch_id`, `actor` and `items`. Each evidence item:
 
 ```json
@@ -82,4 +82,4 @@ The owner answers in free form, for example "approve all except 3; 5 links to EN
 - Reject a whole batch with `biz_reject_batch` (same `words` rule).
 
 ### 8. Commit
-Only after an explicit owner reply to the latest table: `biz_commit` with `batch_id`, `approve`, `reject`, `actor`, and `words` = the owner's verbatim reply prefixed with the batch id. Report the returned accepted ids (for example `EVD-0001`). Edits to accepted records follow the same stage, review, commit path.
+Only after an explicit owner reply to the latest table: `biz_commit` with `batch_id`, `approve`, `reject`, `actor` (the same GitHub login) and `words` = the owner's verbatim reply prefixed with the batch id. Report the returned accepted ids (for example `EVD-0001`). Edits to accepted records follow the same stage, review, commit path.
