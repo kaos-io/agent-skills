@@ -1,7 +1,7 @@
 {
   "name": "kaos-agent-skills",
   "description": "Official agentic artifact registry for the KAOS platform.",
-  "generated_at": "2026-12-08T13:21:30Z",
+  "generated_at": "2026-12-11T11:07:33Z",
   "artifacts": [
     {
       "name": "kaos-composition-debug",
@@ -366,7 +366,7 @@
     {
       "name": "kaos-prd-next",
       "type": "skill",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "path": "plugins/kaos-prd-skills/skills/kaos-prd-next",
       "entry": "SKILL.md",
       "description": "Identify the single highest-priority task to work on next for an active PRD.",
@@ -391,7 +391,8 @@
         ],
         "tools": [
           "kaos:list",
-          "kaos:knowledge"
+          "kaos:knowledge",
+          "kaos-ops:biz_get_release_plan"
         ]
       },
       "dependencies": {
@@ -563,6 +564,48 @@
           "kaos-prd-next@^1.0.0",
           "kaos-prd-format@^1.0.0"
         ]
+      }
+    },
+    {
+      "name": "release-plan",
+      "type": "skill",
+      "version": "1.0.0",
+      "path": "plugins/kaos-prd-skills/skills/release-plan",
+      "entry": "SKILL.md",
+      "description": "Run the release planning session in the kaos-ops business record: close the last plan, draft the next one (goal, business reason, target date, ranked features, criteria and bugs), and make small plan changes, each gated on owner approval.",
+      "tags": [
+        "business",
+        "product",
+        "release",
+        "roadmap",
+        "kaos"
+      ],
+      "produces": {
+        "chunk_types": [],
+        "label": "",
+        "output_path": ""
+      },
+      "consumes": {
+        "chunk_types": [],
+        "tools": [
+          "kaos-ops:biz_get_release_plan",
+          "kaos-ops:biz_stage_release_plan",
+          "kaos-ops:biz_unanswered_needs",
+          "kaos-ops:biz_coverage",
+          "kaos-ops:biz_prd_features",
+          "kaos-ops:biz_list_requirements",
+          "kaos-ops:biz_list_decisions",
+          "kaos-ops:biz_get_foundation",
+          "kaos-ops:biz_get_record",
+          "kaos-ops:biz_open_batch",
+          "kaos-ops:biz_stage",
+          "kaos-ops:biz_list_staged",
+          "kaos-ops:biz_commit",
+          "kaos-ops:biz_reject_batch"
+        ]
+      },
+      "dependencies": {
+        "skills": []
       }
     }
   ]

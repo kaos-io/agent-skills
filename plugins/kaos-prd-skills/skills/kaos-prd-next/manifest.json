@@ -2,7 +2,7 @@
   "$schema": "../../../../manifest.schema.json",
   "name": "kaos-prd-next",
   "type": "skill",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "entry": "SKILL.md",
   "description": "Identify the single highest-priority task to work on next for an active PRD.",
   "produces": {
@@ -12,7 +12,7 @@
   },
   "consumes": {
     "chunk_types": ["feature-requirement", "acceptance-criterion", "constraint", "threat", "open-question"],
-    "tools": ["kaos:list", "kaos:knowledge"]
+    "tools": ["kaos:list", "kaos:knowledge", "kaos-ops:biz_get_release_plan"]
   },
   "dependencies": {
     "skills": ["kaos-prd-start@^1.0.0", "kaos-prd-format@^1.0.0"]
