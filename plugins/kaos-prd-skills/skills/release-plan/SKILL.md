@@ -40,6 +40,7 @@ Call `biz_get_release_plan` with no `plan` first.
 Read, then propose. Sources:
 - carry-overs from step 1: offer them first
 - the next plan if one already exists (`biz_get_release_plan`, no `plan`): its goal, links and candidate items
+- the roadmap (`biz_get_roadmap`): the direction, the verticals, every dated commitment still ahead, the last shipped releases and the gaps
 - commitments coming due: the `for` entries with a `due` date on plan items, and `biz_get_record` for a client (`CLI-NN`) or commitment (`COM-NN`) the owner names
 - needs with no feature: `biz_unanswered_needs`, `biz_coverage`, `biz_list_requirements`
 - features near done: `biz_prd_features` for each PRD in flight (few criteria left)
