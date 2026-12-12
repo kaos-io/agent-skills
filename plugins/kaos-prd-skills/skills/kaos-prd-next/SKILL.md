@@ -99,9 +99,21 @@ For each pending feature, evaluate:
  
 ---
  
+### Step 3b: Release Plan Check
+ 
+Before ranking, call `biz_get_release_plan` (kaos-ops MCP, no arguments: the next plan). Keep the plan's `version`, `goal` and `target_date`, and the items whose `repo` and `issue` are this PRD:
+- a `feature` item: all criteria of that `F-NN` are planned
+- a `criteria` item: only the named `AC-NN` are planned
+ 
+For each planned item keep its `for` entries (client, need or commitment, with the `due` date).
+ 
+If the tool is unavailable, it answers "No release is planned yet.", or the plan has no item of this PRD: rank as before and say so in one line of the recommendation.
+ 
+---
+ 
 ### Step 4: Select Single Best Task
  
-Apply this priority order:
+Apply this priority order. Within each level, prefer planned criteria (Step 3b) over unplanned ones; a failing AC still comes first, planned or not.
  
 1. **Fix a failing acceptance criterion** — if any AC is failed (`pending: failed …`), fixing it takes absolute priority over starting new work. A failing AC means something believed complete is broken.
  
@@ -134,6 +146,12 @@ dependency chain, business gate, or platform state finding that drives the prior
 **What it unlocks:**
 [What becomes possible after this is done. Name specific downstream features or ACs.]
  
+**Release plan:**
+[Plan version, goal and target date, and who the planned item is for — e.g.,
+"v0.11.0 — 'Pool history for the first client' — F-12 is planned, for
+Client X, commitment COM-04 due 15 Jan." Or one line: "No release plan
+covers this PRD; ranked by the PRD alone."]
+ 
 **Platform state check:**
 [What the MCP query confirmed — e.g., "KubeOrg 'infinite-orbits' is Ready,
 KubePool dependency is satisfied" or "No GCP KubePool exists yet — this
@@ -162,6 +180,9 @@ Wait for user confirmation. Do not proceed to design without it.
 ### Step 6: Implementation Design (After Confirmation)
  
 Once the user confirms, provide:
+ 
+**Release context (when the task is planned):**
+The plan version and goal, and the item's "for" (client, need or commitment, with due date). Put the same lines at the top of any agent brief, so the agent knows what the work is for.
  
 **Architecture approach:**
 How this task fits into the existing codebase based on the PRD's target file structure (Section 8). Reference specific files to create or modify.

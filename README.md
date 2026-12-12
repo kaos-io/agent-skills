@@ -50,6 +50,7 @@ See [manifest.schema.json](manifest.schema.json) for the full schema.
 | [`kaos-prd-format`](plugins/kaos-prd-skills/skills/kaos-prd-format/) | loaded by the other skills | The PRD format standard: front matter, category fields, tables, refs, status words, git flow, shape check |
 | [`business-ingest`](plugins/kaos-prd-skills/skills/business-ingest/) | `/business-ingest` | Files evidence into the kaos-ops business record behind an owner approval gate |
 | [`foundation`](plugins/kaos-prd-skills/skills/foundation/) | `/foundation` | Reads and changes the product foundation, each change with its decision |
+| [`release-plan`](plugins/kaos-prd-skills/skills/release-plan/) | `/release-plan` | Closes the last release plan and drafts the next (goal, business reason, ranked features, criteria and bugs) behind an owner approval gate |
 
 ### PRD Lifecycle
 
